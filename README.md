@@ -83,13 +83,37 @@ SQL migrations live in `supabase/migrations/`.
 
 Until Supabase is connected, the app uses `.data/store.json`.
 
-## Deployment
+## Deployment (Vercel)
 
-1. Set all production environment variables in your host (Vercel, Fly, etc.)
-2. Apply Supabase migrations
-3. Build with `npm run build`
-4. Start with `npm run start` (or platform defaults)
-5. Confirm `NEXT_PUBLIC_SITE_URL` matches the deployed origin
+This project includes `vercel.json` and is ready for Vercel.
+
+### Claim / connect
+
+1. Import the Git repository in [Vercel](https://vercel.com/new), **or** claim a temporary preview deployment URL if one was shared with you.
+2. Framework preset: **Next.js** (auto-detected).
+
+### Environment variables
+
+Set these in the Vercel project → Settings → Environment Variables:
+
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `SESSION_SECRET` | Yes (for admin) | `openssl rand -base64 48` |
+| `ADMIN_EMAIL` | Yes (for admin) | Your admin login email |
+| `ADMIN_PASSWORD_HASH` | Yes (for admin) | `node scripts/hash-password.mjs "your-password"` |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Full site origin, e.g. `https://your-app.vercel.app` |
+| `DATA_DIR` | Optional | Defaults to `/tmp/omnqor-data` on Vercel |
+| Supabase / Resend vars | Optional | See `.env.example` |
+
+Without Supabase, form/admin data uses an ephemeral `/tmp` store on serverless (fine for demos; connect Supabase for persistence).
+
+### Deploy CLI
+
+```bash
+npx vercel
+# production:
+npx vercel --prod
+```
 
 ## Brand
 
