@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OMNQOR mark">
+  <!-- Hexagonal circuit mark derived from the OMNQOR brand emblem -->
+  <path d="M32 4 L54 17 V47 L32 60 L10 47 V17 Z" stroke="#E5E5E5" stroke-width="1.6" fill="none"/>
+  <path d="M32 12 L46 20 V40 L32 48 L18 40 V20 Z" stroke="#E5E5E5" stroke-width="1.2" fill="none" opacity="0.85"/>
+  <!-- Interlocking angular paths -->
+  <path d="M22 24 L32 18 L42 24 L42 30 L32 36 L22 30 Z" stroke="#E5E5E5" stroke-width="1.2" fill="none"/>
+  <path d="M26 28 L32 24.5 L38 28 V32.5 L32 36 L26 32.5 Z" stroke="#E5E5E5" stroke-width="1" fill="none" opacity="0.7"/>
+  <!-- Nodes -->
+  <circle cx="32" cy="18" r="1.6" fill="#E5E5E5"/>
+  <circle cx="42" cy="24" r="1.4" fill="#E5E5E5"/>
+  <circle cx="22" cy="24" r="1.4" fill="#E5E5E5"/>
+  <circle cx="42" cy="40" r="1.4" fill="#E5E5E5"/>
+  <circle cx="22" cy="40" r="1.4" fill="#E5E5E5"/>
+  <circle cx="32" cy="48" r="1.6" fill="#E5E5E5"/>
+  <!-- Electric blue core bar -->
+  <rect x="20" y="30.5" width="24" height="3" rx="1" fill="#007AFF"/>
+</svg>

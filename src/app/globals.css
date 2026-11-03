@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --omnqor-bg: #07080a;
+  --omnqor-bg-elevated: #0c0e12;
+  --omnqor-bg-panel: #12151c;
+  --omnqor-bg-soft: #171b24;
+  --omnqor-border: rgba(255, 255, 255, 0.08);
+  --omnqor-border-strong: rgba(255, 255, 255, 0.14);
+  --omnqor-text: #f2f4f7;
+  --omnqor-text-muted: #9aa3b2;
+  --omnqor-text-subtle: #6b7382;
+  --omnqor-accent: #007aff;
+  --omnqor-accent-soft: rgba(0, 122, 255, 0.14);
+  --omnqor-violet: #3d8bfd;
+  --omnqor-success: #3ecf8e;
+  --omnqor-danger: #f07178;
+  --omnqor-warning: #e6b450;
+  --omnqor-grid: rgba(255, 255, 255, 0.035);
+  --omnqor-radius: 0.5rem;
+  --omnqor-radius-lg: 0.875rem;
+  --background: var(--omnqor-bg);
+  --foreground: var(--omnqor-text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-omnqor-bg: var(--omnqor-bg);
+  --color-omnqor-elevated: var(--omnqor-bg-elevated);
+  --color-omnqor-panel: var(--omnqor-bg-panel);
+  --color-omnqor-soft: var(--omnqor-bg-soft);
+  --color-omnqor-border: var(--omnqor-border);
+  --color-omnqor-border-strong: var(--omnqor-border-strong);
+  --color-omnqor-muted: var(--omnqor-text-muted);
+  --color-omnqor-subtle: var(--omnqor-text-subtle);
+  --color-omnqor-accent: var(--omnqor-accent);
+  --color-omnqor-accent-soft: var(--omnqor-accent-soft);
+  --color-omnqor-violet: var(--omnqor-violet);
+  --color-omnqor-success: var(--omnqor-success);
+  --color-omnqor-danger: var(--omnqor-danger);
+  --color-omnqor-warning: var(--omnqor-warning);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-syne);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--omnqor-bg);
+  color: var(--omnqor-text);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(91, 140, 255, 0.35);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+}
+
+.omnqor-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--omnqor-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--omnqor-grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.omnqor-hero-glow {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0, 122, 255, 0.2), transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 20%, rgba(61, 139, 253, 0.1), transparent 55%),
+    radial-gradient(ellipse 35% 35% at 10% 40%, rgba(0, 122, 255, 0.08), transparent 50%);
+}
+
+.omnqor-noise {
+  position: relative;
+}
+
+.omnqor-noise::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes omnqor-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes omnqor-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes omnqor-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-omnqor-fade-up {
+  animation: omnqor-fade-up 0.7s ease-out both;
+}
+
+.animate-omnqor-orbit {
+  animation: omnqor-orbit 28s linear infinite;
+}
+
+.animate-omnqor-pulse-ring {
+  animation: omnqor-pulse-ring 3.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-omnqor-fade-up,
+  .animate-omnqor-orbit,
+  .animate-omnqor-pulse-ring {
+    animation: none !important;
+  }
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 2px var(--omnqor-bg), 0 0 0 4px var(--omnqor-accent);
+}

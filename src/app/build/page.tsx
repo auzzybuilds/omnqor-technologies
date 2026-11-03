@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { ApplicationForm } from "@/components/forms/application-form";
+import { PageHero, Section, SectionHeading } from "@/components/shared/section";
+import { roles } from "@/lib/brand";
+
+export const metadata: Metadata = {
+  title: "Build With Us",
+  description:
+    "Apply to collaborate with OMNQOR as an engineer, designer, founder, or technical operator.",
+  alternates: { canonical: "/build" },
+};
+
+export default function BuildPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Build With Us"
+        title="Bring your craft to the core"
+        description="OMNQOR is looking for people who want to engineer products, shape the ecosystem, and build ambitious software with high standards."
+      />
+
+      <Section>
+        <SectionHeading
+          eyebrow="Who should apply"
+          title="Roles we welcome"
+          description="Whether you write systems software or found companies, introduce yourself with substance."
+        />
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {roles.map((role) => (
+            <li
+              key={role}
+              className="border border-omnqor-border bg-omnqor-panel/20 px-4 py-3 text-sm text-omnqor-muted"
+            >
+              {role}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section className="border-t border-omnqor-border bg-omnqor-elevated/30">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <SectionHeading
+              eyebrow="Application"
+              title="Tell us who you are"
+              description="Validated on the client and server. Success appears only after the backend confirms storage."
+            />
+          </div>
+          <ApplicationForm />
+        </div>
+      </Section>
+    </>
+  );
+}
