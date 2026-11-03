@@ -15,7 +15,7 @@ export function OmnqorMark({
       src="/brand/omnqor-mark.png"
       alt=""
       width={size}
-      height={Math.round(size * 1.13)}
+      height={Math.round(size * (429 / 341))}
       className={cn("shrink-0 object-contain", className)}
       aria-hidden="true"
       unoptimized
@@ -27,7 +27,7 @@ export function OmnqorMark({
 export function OmnqorLogo({
   className,
   priority = false,
-  sizes = "(max-width: 768px) 88vw, 640px",
+  sizes = "(max-width: 768px) 88vw, 720px",
 }: {
   className?: string;
   priority?: boolean;
@@ -37,8 +37,8 @@ export function OmnqorLogo({
     <Image
       src="/brand/omnqor-lockup.png"
       alt="OMNQOR — THE CORE OF WHAT'S NEXT."
-      width={954}
-      height={303}
+      width={1086}
+      height={429}
       priority={priority}
       sizes={sizes}
       className={cn("h-auto w-full object-contain", className)}
@@ -60,7 +60,7 @@ export function OmnqorWordmark({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center rounded-sm focus-ring",
+        "relative z-10 inline-flex shrink-0 items-center rounded-sm focus-ring",
         className,
       )}
       aria-label="OMNQOR Technologies home"
@@ -68,10 +68,10 @@ export function OmnqorWordmark({
       <Image
         src="/brand/omnqor-nav.png"
         alt="OMNQOR"
-        width={200}
-        height={42}
+        width={240}
+        height={95}
         priority
-        className="h-8 w-auto object-contain sm:h-9"
+        className="h-10 w-auto max-w-none object-contain object-left sm:h-11"
         unoptimized
       />
     </Link>
