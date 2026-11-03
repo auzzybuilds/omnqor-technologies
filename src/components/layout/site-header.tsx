@@ -21,19 +21,17 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-omnqor-border/80 bg-omnqor-bg/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-black/70 backdrop-blur-xl">
+      <div className="omnqor-shell flex h-[4.25rem] items-center justify-between">
         <OmnqorWordmark />
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={cn(
-                "rounded-md px-3 py-2 text-sm text-omnqor-muted transition-colors hover:text-omnqor-text focus-ring",
-                pathname === link.href && "text-omnqor-text",
-              )}
+              data-active={pathname === link.href}
+              className="omnqor-link text-[0.8rem] font-medium tracking-[0.04em] focus-ring rounded-sm"
             >
               {link.label}
             </Link>
@@ -51,7 +49,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-omnqor-border text-omnqor-text lg:hidden focus-ring"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/10 text-omnqor-text lg:hidden focus-ring"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -64,10 +62,10 @@ export function SiteHeader() {
       {open ? (
         <div
           id="mobile-nav"
-          className="border-t border-omnqor-border bg-omnqor-bg lg:hidden"
+          className="border-t border-white/[0.06] bg-black lg:hidden"
         >
           <nav
-            className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4"
+            className="omnqor-shell flex flex-col gap-1 py-5"
             aria-label="Mobile"
           >
             {navLinks.map((link) => (
@@ -76,8 +74,8 @@ export function SiteHeader() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "rounded-md px-3 py-3 text-base text-omnqor-muted hover:bg-white/5 hover:text-omnqor-text",
-                  pathname === link.href && "bg-white/5 text-omnqor-text",
+                  "rounded-sm px-2 py-3 text-base text-omnqor-muted hover:text-omnqor-text",
+                  pathname === link.href && "text-omnqor-text",
                 )}
               >
                 {link.label}
@@ -86,7 +84,7 @@ export function SiteHeader() {
             <Link
               href="/build"
               onClick={() => setOpen(false)}
-              className={cn(buttonVariants({ size: "md" }), "mt-2 w-full")}
+              className={cn(buttonVariants({ size: "md" }), "mt-3 w-full")}
             >
               Build With Us
             </Link>

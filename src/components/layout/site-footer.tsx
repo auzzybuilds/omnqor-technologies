@@ -1,26 +1,30 @@
 import Link from "next/link";
-import { OmnqorWordmark } from "@/components/brand/logo";
+import { OmnqorMark, OmnqorWordmark } from "@/components/brand/logo";
 import { brand, navLinks } from "@/lib/brand";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-omnqor-border bg-omnqor-elevated">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
-        <div className="space-y-4">
+    <footer className="mt-auto border-t border-white/[0.06] bg-black">
+      <div className="omnqor-shell grid gap-12 py-16 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="space-y-5">
           <OmnqorWordmark />
           <p className="max-w-sm text-sm leading-relaxed text-omnqor-muted">
-            {brand.secondary} {brand.tagline}
+            A technology company and innovation ecosystem. Engineering.
+            Intelligence. Innovation. Together.
           </p>
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-omnqor-subtle">
-            Navigate
+          <h2 className="mb-5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle">
+            Company
           </h2>
-          <ul className="space-y-2 text-sm text-omnqor-muted">
+          <ul className="space-y-3 text-sm text-omnqor-muted">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-omnqor-text">
+                <Link
+                  href={link.href}
+                  className="transition-colors hover:text-omnqor-text"
+                >
                   {link.label}
                 </Link>
               </li>
@@ -29,24 +33,30 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-omnqor-subtle">
-            Connect
+          <h2 className="mb-5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle">
+            Contact
           </h2>
-          <ul className="space-y-2 text-sm text-omnqor-muted">
+          <ul className="space-y-3 text-sm text-omnqor-muted">
             <li>
-              <Link href="/contact" className="hover:text-omnqor-text">
-                Contact
+              <Link
+                href="/contact"
+                className="transition-colors hover:text-omnqor-text"
+              >
+                Business inquiries
               </Link>
             </li>
             <li>
-              <Link href="/build" className="hover:text-omnqor-text">
+              <Link
+                href="/build"
+                className="transition-colors hover:text-omnqor-text"
+              >
                 Apply to build
               </Link>
             </li>
             <li>
               <a
                 href={`mailto:${brand.supportEmail}`}
-                className="hover:text-omnqor-text"
+                className="transition-colors hover:text-omnqor-text"
               >
                 {brand.supportEmail}
               </a>
@@ -55,11 +65,17 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-omnqor-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-omnqor-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} OMNQOR Technologies. All rights reserved.</p>
-          <p className="font-display tracking-[0.12em] text-omnqor-muted">
-            THE CORE OF WHAT&apos;S NEXT.
+      <div className="border-t border-white/[0.06]">
+        <div className="omnqor-shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 text-xs text-omnqor-subtle">
+            <OmnqorMark size={18} />
+            <p>
+              © {new Date().getFullYear()} OMNQOR Technologies. All rights
+              reserved.
+            </p>
+          </div>
+          <p className="font-display text-[0.65rem] font-medium uppercase tracking-[0.22em] text-omnqor-muted">
+            The core of what&apos;s next.
           </p>
         </div>
       </div>

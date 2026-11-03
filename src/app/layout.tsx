@@ -1,21 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { IBM_Plex_Sans, Montserrat } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { brand } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/utils";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const display = Montserrat({
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
+const body = IBM_Plex_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
+  weight: ["300", "400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -67,13 +69,13 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: [{ url: "/brand/omnqor-mark.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/brand/omnqor-mark.svg" }],
+    icon: [{ url: "/brand/omnqor-mark.png", type: "image/png" }],
+    apple: [{ url: "/brand/omnqor-mark.png" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080a",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -82,12 +84,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${syne.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-omnqor-bg text-omnqor-text">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-omnqor-accent focus:px-3 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-omnqor-accent focus:px-3 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>

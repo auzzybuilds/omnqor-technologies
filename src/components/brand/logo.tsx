@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Hexagonal circuit mark — app-icon friendly SVG derived from the brand emblem. */
+/** Official hexagonal mark (transparent PNG extracted from brand artwork). */
 export function OmnqorMark({
   className,
   size = 36,
@@ -12,22 +12,22 @@ export function OmnqorMark({
 }) {
   return (
     <Image
-      src="/brand/omnqor-mark.svg"
+      src="/brand/omnqor-mark.png"
       alt=""
       width={size}
-      height={size}
-      className={cn("shrink-0", className)}
+      height={Math.round(size * 1.13)}
+      className={cn("shrink-0 object-contain", className)}
       aria-hidden="true"
       unoptimized
     />
   );
 }
 
-/** Official OMNQOR logo lockup (emblem + wordmark + tagline). */
+/** Full official lockup including tagline. */
 export function OmnqorLogo({
   className,
   priority = false,
-  sizes = "(max-width: 768px) 240px, 360px",
+  sizes = "(max-width: 768px) 88vw, 640px",
 }: {
   className?: string;
   priority?: boolean;
@@ -35,18 +35,19 @@ export function OmnqorLogo({
 }) {
   return (
     <Image
-      src="/brand/omnqor-logo.jpg"
+      src="/brand/omnqor-lockup.png"
       alt="OMNQOR — THE CORE OF WHAT'S NEXT."
-      width={1168}
-      height={784}
+      width={954}
+      height={303}
       priority={priority}
       sizes={sizes}
       className={cn("h-auto w-full object-contain", className)}
+      unoptimized
     />
   );
 }
 
-/** Compact header lockup using the official logo artwork. */
+/** Compact nav lockup: mark + OMNQOR (no tagline). */
 export function OmnqorWordmark({
   className,
   href = "/",
@@ -59,18 +60,19 @@ export function OmnqorWordmark({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center rounded-md focus-ring",
+        "inline-flex items-center rounded-sm focus-ring",
         className,
       )}
       aria-label="OMNQOR Technologies home"
     >
       <Image
-        src="/brand/omnqor-logo.jpg"
+        src="/brand/omnqor-nav.png"
         alt="OMNQOR"
-        width={180}
-        height={121}
+        width={200}
+        height={42}
         priority
-        className="h-9 w-auto object-contain sm:h-10"
+        className="h-8 w-auto object-contain sm:h-9"
+        unoptimized
       />
     </Link>
   );

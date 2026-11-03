@@ -19,9 +19,9 @@ export default function AboutPage() {
       />
 
       <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="overflow-hidden rounded-xl border border-omnqor-border bg-black">
-            <OmnqorLogo sizes="(max-width: 1024px) 90vw, 420px" />
+        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="border border-white/[0.08] bg-black px-6 py-10 sm:px-10">
+            <OmnqorLogo sizes="(max-width: 1024px) 90vw, 480px" />
           </div>
           <div className="space-y-4">
             <SectionHeading
