@@ -67,6 +67,7 @@ export function PageHero({
     <div className="relative overflow-hidden border-b border-white/[0.06]">
       <div className="omnqor-hero-atmosphere absolute inset-0" />
       <div className="omnqor-grid-bg absolute inset-0" />
+      <div className="omnqor-scan pointer-events-none absolute inset-0 opacity-60" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-omnqor-accent/40 to-transparent" />
       <div className="omnqor-shell relative py-20 sm:py-24 lg:py-28">
         {eyebrow ? (
@@ -74,9 +75,10 @@ export function PageHero({
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="font-display max-w-4xl text-4xl font-semibold tracking-tight text-omnqor-text sm:text-5xl lg:text-6xl lg:leading-[1.05]">
+        <h1 className="font-display max-w-4xl text-4xl font-semibold tracking-tight text-metallic sm:text-5xl lg:text-6xl lg:leading-[1.05]">
           {title}
         </h1>
+        <div className="omnqor-rise-line mt-6 h-px w-16 bg-omnqor-accent/80" />
         <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-omnqor-muted sm:text-lg">
           {description}
         </p>

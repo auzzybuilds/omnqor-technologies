@@ -39,20 +39,20 @@ export default function AboutPage() {
       </Section>
 
       <Section className="border-y border-white/[0.06] bg-black">
-        <div className="grid gap-6 md:grid-cols-2">
-          <article className="border border-white/[0.08] bg-omnqor-elevated/50 p-8">
+        <div className="grid gap-0 md:grid-cols-2">
+          <article className="border-b border-white/[0.08] py-2 md:border-b-0 md:border-r md:pr-12 md:py-0">
             <p className="text-[0.7rem] uppercase tracking-[0.2em] text-omnqor-accent">
               Mission
             </p>
-            <p className="mt-5 text-lg font-light leading-relaxed text-omnqor-silver">
+            <p className="mt-5 text-lg font-light leading-relaxed text-omnqor-silver sm:text-xl">
               {brand.mission}
             </p>
           </article>
-          <article className="border border-white/[0.08] bg-omnqor-elevated/50 p-8">
+          <article className="pt-10 md:pl-12 md:pt-0">
             <p className="text-[0.7rem] uppercase tracking-[0.2em] text-omnqor-accent">
               Vision
             </p>
-            <p className="mt-5 text-lg font-light leading-relaxed text-omnqor-silver">
+            <p className="mt-5 text-lg font-light leading-relaxed text-omnqor-silver sm:text-xl">
               {brand.vision}
             </p>
           </article>
@@ -65,7 +65,7 @@ export default function AboutPage() {
           title="Engineering excellence is the baseline"
           description="Architecture, security, maintainability, and clear communication are product qualities—not optional extras."
         />
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-0">
           {[
             "Design systems that stay clear under complexity",
             "Prove ideas with working software",
@@ -74,12 +74,14 @@ export default function AboutPage() {
           ].map((item, index) => (
             <div
               key={item}
-              className="flex gap-4 border border-white/[0.08] bg-black/30 px-5 py-5"
+              className="flex gap-5 border-t border-white/[0.08] py-5 last:border-b last:border-white/[0.08]"
             >
-              <span className="font-mono text-xs text-omnqor-accent">
+              <span className="font-mono text-xs text-omnqor-accent pt-1">
                 0{index + 1}
               </span>
-              <p className="text-sm text-omnqor-muted sm:text-base">{item}</p>
+              <p className="font-display text-base tracking-tight text-omnqor-silver sm:text-lg">
+                {item}
+              </p>
             </div>
           ))}
         </div>

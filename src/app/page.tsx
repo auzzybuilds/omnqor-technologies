@@ -1,9 +1,11 @@
 export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { HeroVisual } from "@/components/brand/hero-visual";
+import { HeroStage } from "@/components/brand/hero-stage";
 import { BrandMarquee } from "@/components/brand/marquee";
+import { CapabilityRail } from "@/components/home/capability-rail";
 import { EcosystemPanel } from "@/components/home/ecosystem-panel";
+import { SystemConsole } from "@/components/home/system-console";
 import { Section, SectionHeading } from "@/components/shared/section";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -33,32 +35,33 @@ export default async function HomePage() {
 
       <section className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="omnqor-hero-atmosphere absolute inset-0" />
-        <div className="omnqor-grid-bg absolute inset-0" />
+        <div className="omnqor-grid-bg absolute inset-0 opacity-70" />
         <div className="omnqor-scan pointer-events-none absolute inset-0" />
 
-        <div className="omnqor-shell relative py-8 sm:py-10 lg:py-12">
-          <div className="mx-auto max-w-5xl text-center">
-            <div className="animate-omnqor-fade-up inline-flex items-center gap-3 rounded-sm border border-white/10 bg-white/[0.02] px-4 py-2 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-omnqor-accent shadow-[0_0_12px_rgba(0,122,255,0.8)]" />
-              <p className="text-[0.68rem] font-medium uppercase tracking-[0.28em] text-omnqor-silver">
-                Software company · Innovation ecosystem
-              </p>
-            </div>
-
-            <div className="animate-omnqor-fade-up animate-delay-1 mt-5 sm:mt-6">
-              <h1 className="sr-only">{brand.tagline}</h1>
-              <HeroVisual />
-            </div>
-
-            <p className="animate-omnqor-fade-up animate-delay-2 mx-auto mt-5 max-w-2xl text-base font-light leading-relaxed text-omnqor-muted sm:mt-6 sm:text-lg">
-              We bring exceptional people, emerging technologies, and ambitious
-              ideas together to engineer what comes next.
+        <div className="omnqor-shell relative grid min-h-[calc(100svh-5rem)] items-center gap-8 py-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-6 lg:py-6 xl:gap-10">
+          <div className="relative z-10 max-w-xl lg:max-w-none lg:py-10">
+            <p className="animate-omnqor-fade-up font-display text-[0.72rem] font-semibold uppercase tracking-[0.34em] text-omnqor-accent">
+              Software company
             </p>
 
-            <div className="animate-omnqor-fade-up animate-delay-3 mt-6 flex flex-col items-stretch justify-center gap-3 sm:mt-7 sm:flex-row sm:items-center">
+            <h1 className="animate-omnqor-fade-up animate-delay-1 mt-4">
+              <span className="font-display block text-[clamp(3rem,8.5vw,5.8rem)] font-semibold leading-[0.9] tracking-[-0.045em] text-metallic">
+                OMNQOR
+              </span>
+              <span className="mt-3 block font-display text-[clamp(1rem,2.4vw,1.35rem)] font-medium uppercase tracking-[0.22em] text-omnqor-silver">
+                {brand.tagline}
+              </span>
+            </h1>
+
+            <p className="animate-omnqor-fade-up animate-delay-2 mt-5 max-w-md text-base font-light leading-relaxed text-omnqor-muted sm:text-lg">
+              We unite exceptional people, emerging technology, and ambitious
+              ideas to engineer products, platforms, and ventures.
+            </p>
+
+            <div className="animate-omnqor-fade-up animate-delay-3 mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/ecosystem"
-                className={cn(buttonVariants({ size: "lg" }), "sm:min-w-[180px]")}
+                className={cn(buttonVariants({ size: "lg" }), "sm:min-w-[168px]")}
               >
                 Explore OMNQOR
               </Link>
@@ -66,58 +69,41 @@ export default async function HomePage() {
                 href="/build"
                 className={cn(
                   buttonVariants({ variant: "secondary", size: "lg" }),
-                  "sm:min-w-[180px]",
+                  "sm:min-w-[168px]",
                 )}
               >
                 Build With Us
               </Link>
             </div>
+
+            <div className="animate-omnqor-fade-up animate-delay-4 mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/[0.08] pt-5 text-[0.72rem] uppercase tracking-[0.18em] text-omnqor-subtle">
+              <span>Build</span>
+              <span className="text-omnqor-accent">◈</span>
+              <span>Collaborate</span>
+              <span className="text-omnqor-accent">◈</span>
+              <span>Launch</span>
+            </div>
           </div>
 
-          <div className="animate-omnqor-fade-up animate-delay-4 mt-8 grid gap-3 sm:mt-10 sm:grid-cols-3">
-            {[
-              {
-                label: "Build",
-                copy: "Engineer software, platforms, and systems that create lasting value.",
-              },
-              {
-                label: "Collaborate",
-                copy: "Connect developers, founders, and teams around shared technical goals.",
-              },
-              {
-                label: "Launch",
-                copy: "Turn strong ideas into products and ventures with structure and ambition.",
-              },
-            ].map((item, index) => (
-              <div
-                key={item.label}
-                className="relative overflow-hidden border border-white/[0.08] bg-black/35 p-5 sm:p-6"
-              >
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-omnqor-accent/50 to-transparent" />
-                <p className="font-mono text-[0.65rem] text-omnqor-accent">
-                  0{index + 1}
-                </p>
-                <p className="font-display mt-3 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-omnqor-silver">
-                  {item.label}
-                </p>
-                <p className="mt-3 text-sm font-light leading-relaxed text-omnqor-muted">
-                  {item.copy}
-                </p>
-              </div>
-            ))}
+          <div className="animate-omnqor-fade-up animate-delay-2 relative -mx-4 h-[480px] sm:-mx-0 sm:h-[540px] lg:h-[min(680px,calc(100svh-4.5rem))]">
+            <HeroStage />
           </div>
         </div>
       </section>
 
       <BrandMarquee />
 
+      <Section className="!pt-16 !pb-10 sm:!pt-20">
+        <SystemConsole />
+      </Section>
+
       <Section>
-        <div className="grid items-end gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-omnqor-accent">
               Purpose
             </p>
-            <h2 className="font-display mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.04]">
+            <h2 className="font-display mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.02]">
               <span className="text-metallic">Built for what</span>
               <span className="mt-2 block text-omnqor-muted">comes next.</span>
             </h2>
@@ -130,9 +116,9 @@ export default async function HomePage() {
               that would be impossible alone.
             </p>
             <p>
-              We are building a technology company and innovation ecosystem:
-              engineering products, forming teams, and creating the foundation
-              for collaboration across Network, Labs, Ventures, and Systems.
+              We are a technology company and innovation ecosystem: engineering
+              products, forming teams, and creating the foundation for
+              collaboration across Network, Labs, Ventures, and Systems.
             </p>
             <Link
               href="/about"
@@ -152,41 +138,7 @@ export default async function HomePage() {
             title="Engineering. Intelligence. Innovation."
             description="The operating standard behind every product, team, and venture."
           />
-          <div className="grid gap-4 lg:grid-cols-3">
-            {[
-              {
-                index: "01",
-                title: "Engineering",
-                body: "Serious software craft—architecture, reliability, and systems thinking as the foundation of every product we ship.",
-              },
-              {
-                index: "02",
-                title: "Intelligence",
-                body: "Collective strength: skilled people, shared knowledge, and clear decisions around hard technical problems.",
-              },
-              {
-                index: "03",
-                title: "Innovation",
-                body: "Space to experiment, form teams, and turn strong ideas into products and ventures with discipline.",
-              },
-            ].map((item) => (
-              <article
-                key={item.title}
-                className="group relative min-h-[240px] overflow-hidden border border-white/[0.08] bg-[linear-gradient(180deg,rgba(16,16,20,0.8),rgba(0,0,0,0.7))] p-7 transition-colors hover:border-omnqor-accent/35"
-              >
-                <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-omnqor-accent/0 blur-2xl transition-colors group-hover:bg-omnqor-accent/15" />
-                <p className="font-mono text-xs tracking-wider text-omnqor-accent">
-                  {item.index}
-                </p>
-                <h3 className="font-display mt-8 text-2xl font-semibold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-sm font-light leading-relaxed text-omnqor-muted">
-                  {item.body}
-                </p>
-              </article>
-            ))}
-          </div>
+          <CapabilityRail />
         </div>
       </Section>
 
@@ -209,30 +161,34 @@ export default async function HomePage() {
       </Section>
 
       <Section className="border-y border-white/[0.06] bg-omnqor-elevated/40">
-        <SectionHeading
-          eyebrow="Focus"
-          title="What OMNQOR is building"
-          description="Our work spans products, collaboration, research, and venture creation."
-        />
-        <div className="grid gap-3 md:grid-cols-2">
-          {[
-            "Software products, platforms, and technical systems",
-            "A network for developers and technical professionals to collaborate",
-            "Labs for experimentation, research, and engineering",
-            "Pathways for technical founders to launch and grow ventures",
-          ].map((item, i) => (
-            <div
-              key={item}
-              className="flex items-start gap-4 border border-white/[0.08] bg-black/30 px-5 py-5"
-            >
-              <span className="font-mono text-xs text-omnqor-accent pt-1">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p className="font-display text-base font-medium tracking-tight text-omnqor-silver sm:text-lg">
-                {item}
-              </p>
-            </div>
-          ))}
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <SectionHeading
+              eyebrow="Focus"
+              title="What OMNQOR is building"
+              description="Products, collaboration, research, and venture creation—under one roof."
+            />
+          </div>
+          <div className="space-y-0">
+            {[
+              "Software products, platforms, and technical systems",
+              "A network for developers and technical professionals to collaborate",
+              "Labs for experimentation, research, and engineering",
+              "Pathways for technical founders to launch and grow ventures",
+            ].map((item, i) => (
+              <div
+                key={item}
+                className="group flex items-start gap-5 border-t border-white/[0.08] py-6 transition-colors last:border-b last:border-white/[0.08] hover:bg-white/[0.015]"
+              >
+                <span className="font-mono text-xs text-omnqor-accent pt-1">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <p className="font-display text-lg font-medium tracking-tight text-omnqor-silver sm:text-xl">
+                  {item}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
@@ -271,10 +227,13 @@ export default async function HomePage() {
                 className="group overflow-hidden border border-white/[0.08] bg-black/40 transition-colors hover:border-white/20"
               >
                 <div
-                  className="relative flex h-48 items-end border-b border-white/[0.06] bg-[radial-gradient(circle_at_20%_15%,rgba(0,122,255,0.32),transparent_42%),linear-gradient(160deg,#101014_0%,#000_70%)] p-6"
+                  className="relative flex h-52 items-end overflow-hidden border-b border-white/[0.06] p-6"
                   aria-hidden="true"
                 >
-                  <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:28px_28px]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(0,122,255,0.38),transparent_42%),linear-gradient(160deg,#101014_0%,#000_72%)]" />
+                  <div className="omnqor-circuit-mesh absolute inset-0 opacity-40" />
+                  <div className="absolute right-6 top-6 h-16 w-16 rounded-full border border-omnqor-accent/30 opacity-60 transition-transform duration-500 group-hover:scale-110" />
+                  <div className="absolute right-10 top-10 h-8 w-8 rounded-full bg-omnqor-accent/20 blur-md" />
                   <span className="relative font-display text-[0.65rem] tracking-[0.22em] text-omnqor-subtle">
                     OMNQOR SYSTEMS
                   </span>
