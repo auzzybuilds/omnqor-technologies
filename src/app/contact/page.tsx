@@ -6,7 +6,7 @@ import { brand } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact OMNQOR Technologies for business, product, press, or general inquiries.",
+    "Contact OMNQOR Technologies for partnerships, product questions, press, or general inquiries.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,8 +15,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Start a conversation"
-        description="Business partnerships, product questions, press, and general inquiries—send a clear message and we will route it appropriately."
+        title="Talk with OMNQOR"
+        description="Partnerships, product questions, press, and general inquiries—send a clear message and we will get back to you."
       />
 
       <Section>
@@ -24,8 +24,8 @@ export default function ContactPage() {
           <div className="space-y-6">
             <SectionHeading
               eyebrow="Reach us"
-              title="Direct and professional"
-              description="Prefer email? Write to the address below. Form submissions are stored securely and only marked successful after confirmation."
+              title="We read every message"
+              description="Prefer email? Write directly. Or use the form—both routes reach the OMNQOR team."
             />
             <a
               href={`mailto:${brand.supportEmail}`}

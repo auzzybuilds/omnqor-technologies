@@ -19,9 +19,9 @@ const DEFAULT_PROJECTS: Project[] = [
     slug: "platform-foundation",
     title: "OMNQOR Platform Foundation",
     summary:
-      "Internal architecture for the future developer collaboration platform.",
+      "Core architecture for the OMNQOR developer collaboration platform—profiles, skills, projects, and team formation.",
     description:
-      "Demonstration concept project. This entry documents planned platform primitives—profiles, skills, project spaces, and moderation—so the public site can evolve into a collaboration product without inventing shipped software. Not a released product.",
+      "Platform Foundation is an internal concept under OMNQOR Systems. It defines the primitives for Network and future collaboration tools: developer profiles, skill graphs, project spaces, team formation, and moderation. Status: concept — not a public product release.",
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Supabase"],
     status: "concept",
     coverImage: null,

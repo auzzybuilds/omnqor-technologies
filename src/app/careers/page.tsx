@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "OMNQOR culture, engineering standards, collaboration philosophy, and open positions—honest empty state when no roles are open.",
+    "Work at OMNQOR—engineering standards, collaborative culture, and open roles when available.",
   alternates: { canonical: "/careers" },
 };
 
@@ -23,14 +23,14 @@ export default function CareersPage() {
       <PageHero
         eyebrow="Careers"
         title="Build with high standards"
-        description="OMNQOR hires for craft, clarity, and collaborative ambition. When roles open, they will be listed here with a clear application path."
+        description="OMNQOR hires for craft, clarity, and collaborative ambition. When roles open, they will be listed here."
       />
 
       <Section>
         <SectionHeading
           eyebrow="Culture"
-          title="Serious work. Honest communication."
-          description="We prefer direct feedback, documented decisions, and respect for both deep focus and shared problem-solving."
+          title="Serious work. Clear communication."
+          description="Direct feedback, documented decisions, and respect for both deep focus and shared problem-solving."
         />
         <div className="grid gap-6 md:grid-cols-3">
           {[
@@ -43,11 +43,14 @@ export default function CareersPage() {
               body: "Cross-discipline teams that treat product, design, and infrastructure as one system.",
             },
             {
-              title: "Growth",
+              title: "Ownership",
               body: "Room to own hard problems—and accountability for the quality of what ships.",
             },
           ].map((item) => (
-            <article key={item.title} className="border-t border-omnqor-border pt-5">
+            <article
+              key={item.title}
+              className="border-t border-white/[0.08] pt-5"
+            >
               <h3 className="font-display text-lg font-semibold">{item.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-omnqor-muted">
                 {item.body}
@@ -57,21 +60,20 @@ export default function CareersPage() {
         </div>
       </Section>
 
-      <Section className="border-y border-omnqor-border bg-omnqor-elevated/40">
+      <Section className="border-y border-white/[0.06] bg-omnqor-elevated/40">
         <SectionHeading
           eyebrow="Open positions"
           title="Current openings"
-          description="Roles appear only when they are real."
+          description="Roles are listed only when we are actively hiring."
         />
         {openRoles.length === 0 ? (
-          <div className="border border-dashed border-omnqor-border-strong px-6 py-14 text-center">
+          <div className="border border-dashed border-white/15 px-6 py-14 text-center">
             <h3 className="font-display text-2xl font-semibold">
               No open roles right now
             </h3>
             <p className="mx-auto mt-3 max-w-lg text-sm text-omnqor-muted">
-              You can still introduce yourself through Build With Us. We review
-              thoughtful applications even when we are not actively hiring for a
-              titled position.
+              You can still introduce yourself through Build With Us. We welcome
+              strong applications from people who want to help build OMNQOR.
             </p>
             <Link
               href="/build"
@@ -81,7 +83,7 @@ export default function CareersPage() {
             </Link>
           </div>
         ) : (
-          <ul className="divide-y divide-omnqor-border border border-omnqor-border">
+          <ul className="divide-y divide-white/[0.08] border border-white/[0.08]">
             {openRoles.map((role) => (
               <li
                 key={role.title}
@@ -105,8 +107,8 @@ export default function CareersPage() {
       <Section>
         <SectionHeading
           eyebrow="Process"
-          title="Application workflow"
-          description="Submit through Build With Us. Applications are stored securely, reviewed by administrators, and updated through defined statuses: New, Reviewing, Interview, Accepted, or Declined."
+          title="How applications work"
+          description="Apply through Build With Us. Our team reviews submissions and follows up when there is a fit—whether for an open role or future collaboration."
         />
       </Section>
     </>

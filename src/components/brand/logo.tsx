@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Official hexagonal mark (transparent PNG extracted from brand artwork). */
+/** Official hexagonal mark with safe transparent padding. */
 export function OmnqorMark({
   className,
   size = 36,
@@ -11,19 +11,23 @@ export function OmnqorMark({
   size?: number;
 }) {
   return (
-    <Image
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       src="/brand/omnqor-mark.png"
       alt=""
       width={size}
-      height={Math.round(size * (429 / 341))}
+      height={size}
       className={cn("shrink-0 object-contain", className)}
       aria-hidden="true"
-      unoptimized
+      draggable={false}
     />
   );
 }
 
-/** Full official lockup including tagline. */
+/**
+ * Full official lockup.
+ * Uses the original artwork so the mark tips are never re-cropped.
+ */
 export function OmnqorLogo({
   className,
   priority = false,
@@ -35,19 +39,21 @@ export function OmnqorLogo({
 }) {
   return (
     <Image
-      src="/brand/omnqor-lockup.png"
+      src="/brand/omnqor-logo.jpg"
       alt="OMNQOR — THE CORE OF WHAT'S NEXT."
-      width={1086}
-      height={429}
+      width={1168}
+      height={784}
       priority={priority}
       sizes={sizes}
       className={cn("h-auto w-full object-contain", className)}
-      unoptimized
     />
   );
 }
 
-/** Compact nav lockup: mark + OMNQOR (no tagline). */
+/**
+ * Header wordmark: padded mark + typeset OMNQOR.
+ * Avoids raster lockup cropping in the sticky header.
+ */
 export function OmnqorWordmark({
   className,
   href = "/",
@@ -60,20 +66,24 @@ export function OmnqorWordmark({
     <Link
       href={href}
       className={cn(
-        "relative z-10 inline-flex shrink-0 items-center rounded-sm focus-ring",
+        "group inline-flex items-center gap-2.5 rounded-sm focus-ring sm:gap-3",
         className,
       )}
       aria-label="OMNQOR Technologies home"
     >
-      <Image
-        src="/brand/omnqor-nav.png"
-        alt="OMNQOR"
-        width={240}
-        height={95}
-        priority
-        className="h-10 w-auto max-w-none object-contain object-left sm:h-11"
-        unoptimized
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/omnqor-mark.png"
+        alt=""
+        width={44}
+        height={44}
+        className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+        aria-hidden="true"
+        draggable={false}
       />
+      <span className="font-display text-[0.95rem] font-semibold tracking-[0.2em] text-omnqor-text sm:text-[1.05rem]">
+        OMNQOR
+      </span>
     </Link>
   );
 }

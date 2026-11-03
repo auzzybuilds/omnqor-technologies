@@ -4,8 +4,12 @@ export const brand = {
   tagline: "THE CORE OF WHAT'S NEXT.",
   secondary: "Engineering. Intelligence. Innovation. Together.",
   description:
-    "OMNQOR is a technology company and innovation ecosystem connecting developers, engineers, founders, and businesses to build software, develop products, and launch new ventures.",
+    "OMNQOR Technologies is a software company and innovation ecosystem. We bring developers, engineers, founders, and businesses together to build products, collaborate on ambitious work, and launch new ventures.",
   supportEmail: "hello@omnqor.com",
+  mission:
+    "Bring talented people, powerful technology, and ambitious ideas together to build what would be impossible alone.",
+  vision:
+    "A lasting technology company where exceptional people form teams, ship software, and grow ventures from a shared foundation of engineering excellence.",
 } as const;
 
 export const navLinks = [
@@ -23,36 +27,36 @@ export const ecosystemPillars = [
     name: "OMNQOR Network",
     status: "In development",
     summary:
-      "A community where developers and technical professionals connect, exchange knowledge, find collaborators, and form teams.",
+      "Where developers and technical professionals connect, share knowledge, find collaborators, and form teams.",
     detail:
-      "Network is being designed as the connective tissue of the ecosystem—profiles, skills, collaboration spaces, and project matching. It is planned infrastructure, not a live community product yet.",
+      "Network is the people layer of OMNQOR—profiles, skills, collaboration spaces, and pathways to form teams around real work. We are designing it as durable infrastructure for the ecosystem, not a disposable chat room.",
   },
   {
     id: "labs",
     name: "OMNQOR Labs",
     status: "In development",
     summary:
-      "An environment for experimentation, research, engineering, and product development.",
+      "Where ideas are pressure-tested through research, experimentation, and engineering.",
     detail:
-      "Labs will host applied research and engineering prototypes. Current work focuses on establishing standards, tooling, and review practices before public-facing experiments ship.",
+      "Labs is the environment for prototypes, applied research, and technical exploration. The goal is simple: turn promising ideas into working systems with rigorous standards before they become products or ventures.",
   },
   {
     id: "ventures",
     name: "OMNQOR Ventures",
     status: "Planned",
     summary:
-      "A future initiative focused on helping promising ideas become businesses.",
+      "Where strong technical ideas become real businesses.",
     detail:
-      "Ventures is a planned pathway from concept to company—structured support for technical founders building inside the OMNQOR ecosystem. It is not operating as an investment or accelerator program today.",
+      "Ventures is our planned path from concept to company—helping technical founders and teams inside the OMNQOR ecosystem build, launch, and scale products with structure and support.",
   },
   {
     id: "systems",
     name: "OMNQOR Systems",
     status: "In development",
     summary:
-      "Software products, infrastructure, and SaaS solutions developed under the company.",
+      "Software products, platforms, and infrastructure built and operated by OMNQOR.",
     detail:
-      "Systems covers product engineering for tools and platforms that OMNQOR builds and operates. Early concepts are internal; public releases will be listed on the Projects page when ready.",
+      "Systems is the product arm of the company—tools, platforms, and SaaS that OMNQOR engineers and ships. Public releases will appear in Projects as they are ready.",
   },
 ] as const;
 

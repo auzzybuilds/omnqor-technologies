@@ -73,15 +73,15 @@ export default async function HomePage() {
             {[
               {
                 label: "Build",
-                copy: "Software products, systems, and technical infrastructure.",
+                copy: "Engineer software, platforms, and systems that create lasting value.",
               },
               {
-                label: "Connect",
-                copy: "Engineers, founders, and teams collaborating with intent.",
+                label: "Collaborate",
+                copy: "Connect developers, founders, and teams around shared technical goals.",
               },
               {
-                label: "Advance",
-                copy: "Labs, ventures, and long-horizon product development.",
+                label: "Launch",
+                copy: "Turn strong ideas into products and ventures with structure and ambition.",
               },
             ].map((item) => (
               <div key={item.label} className="space-y-2">
@@ -119,23 +119,23 @@ export default async function HomePage() {
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <div>
             <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-omnqor-accent">
-              Company
+              Purpose
             </p>
             <h2 className="font-display mt-5 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[3.25rem] lg:leading-[1.05]">
-              Built to connect
-              <span className="block text-omnqor-muted">capability.</span>
+              Built for what
+              <span className="block text-omnqor-muted">comes next.</span>
             </h2>
           </div>
           <div className="flex flex-col justify-center space-y-6 border-l border-white/[0.08] pl-0 text-base font-light leading-relaxed text-omnqor-muted sm:text-lg lg:pl-12">
             <p>
-              OMNQOR exists to bring talented people, powerful technology, and
-              ambitious ideas into one place—so work that would be impossible
-              alone becomes possible together.
+              OMNQOR exists to unite talented people, powerful technology, and
+              ambitious ideas—so we can build software, products, and ventures
+              that would be impossible alone.
             </p>
             <p>
-              We are a technology company and innovation ecosystem: engineering
-              products, forming teams, and creating infrastructure for
-              collaboration and venture creation.
+              We are building a technology company and innovation ecosystem:
+              engineering products, forming teams, and creating the foundation
+              for collaboration across Network, Labs, Ventures, and Systems.
             </p>
             <Link
               href="/about"
@@ -152,26 +152,26 @@ export default async function HomePage() {
 
       <Section>
         <SectionHeading
-          eyebrow="Standards"
-          title="Engineering. Intelligence. Innovation."
-          description="Operating commitments—not marketing filler."
+          eyebrow="How we work"
+          title="Engineering. Intelligence. Innovation. Together."
+          description="Four commitments that define how OMNQOR builds."
         />
         <div className="grid gap-0 border-y border-white/[0.08] md:grid-cols-3">
           {[
             {
               index: "01",
               title: "Engineering",
-              body: "Architecture, reliability, and systems thinking as the foundation of everything we build.",
+              body: "Serious software craft—architecture, reliability, and systems thinking as the foundation of every product we ship.",
             },
             {
               index: "02",
               title: "Intelligence",
-              body: "Collective capability—skilled people, shared knowledge, and clear decisions around hard technical work.",
+              body: "Collective strength: skilled people, shared knowledge, and clear decisions around hard technical problems.",
             },
             {
               index: "03",
               title: "Innovation",
-              body: "Room to experiment, form teams, and turn strong ideas into products and ventures—without inventing progress that has not happened yet.",
+              body: "Space to experiment, form teams, and turn strong ideas into products and ventures with discipline.",
             },
           ].map((item) => (
             <article
@@ -194,16 +194,16 @@ export default async function HomePage() {
 
       <Section className="border-y border-white/[0.06] bg-black">
         <SectionHeading
-          eyebrow="Direction"
-          title="What we are building toward"
-          description="Active directions—stated clearly, without inflated claims."
+          eyebrow="Focus"
+          title="What OMNQOR is building"
+          description="Our work spans products, collaboration, research, and venture creation."
         />
         <ol className="space-y-0">
           {[
-            "Software product engineering and systems design",
-            "Developer collaboration and technical community infrastructure",
-            "Applied research and experimentation environments",
-            "Venture-building pathways for technical founders",
+            "Software products, platforms, and technical systems",
+            "A network for developers and technical professionals to collaborate",
+            "Labs for experimentation, research, and engineering",
+            "Pathways for technical founders to launch and grow ventures",
           ].map((item, i) => (
             <li
               key={item}
@@ -224,14 +224,14 @@ export default async function HomePage() {
         <div className="mb-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Ecosystem"
-            title="Four pillars in formation"
-            description="Network, Labs, Ventures, and Systems—planned or developing. Not falsely presented as finished products."
+            title="Four pillars. One company."
+            description="Network, Labs, Ventures, and Systems—each advancing a different part of the OMNQOR mission."
           />
           <Link
             href="/ecosystem"
             className="mb-12 inline-flex shrink-0 items-center gap-2 pb-1 text-sm text-omnqor-accent hover:text-omnqor-accent-bright"
           >
-            View ecosystem
+            Explore the ecosystem
             <ArrowUpRight size={15} />
           </Link>
         </div>
@@ -266,20 +266,28 @@ export default async function HomePage() {
         <div className="mb-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Projects"
-            title="Work shown with honesty"
-            description="Public entries appear when ready. Concept work is labeled. Completed products are not invented."
+            title="Products and platforms in progress"
+            description="Work from OMNQOR Systems—concepts and builds, clearly labeled by status."
           />
           <Link
             href="/projects"
             className="mb-12 inline-flex shrink-0 items-center gap-2 text-sm text-omnqor-accent hover:text-omnqor-accent-bright"
           >
-            All projects
+            View projects
             <ArrowUpRight size={15} />
           </Link>
         </div>
 
         {projects.length === 0 ? (
-          <p className="text-sm text-omnqor-muted">No public projects yet.</p>
+          <div className="border border-dashed border-white/15 px-6 py-14 text-center">
+            <h3 className="font-display text-xl font-semibold">
+              Projects coming soon
+            </h3>
+            <p className="mx-auto mt-3 max-w-lg text-sm text-omnqor-muted">
+              OMNQOR Systems is building. Public product pages will appear here
+              as releases and open concepts are ready to share.
+            </p>
+          </div>
         ) : (
           <div className="grid gap-5 lg:grid-cols-2">
             {projects.map((project) => (
@@ -323,11 +331,12 @@ export default async function HomePage() {
               Build with us
             </p>
             <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.05]">
-              Build what would be impossible alone.
+              Help build the core of what&apos;s next.
             </h2>
             <p className="max-w-xl text-base font-light text-omnqor-muted sm:text-lg">
               Engineers, designers, founders, and operators—if you want to
-              contribute to the OMNQOR ecosystem, start here.
+              build products, shape the ecosystem, or launch something
+              ambitious with OMNQOR, we want to hear from you.
             </p>
             <div className="flex flex-col gap-3 pt-1 sm:flex-row">
               <Link href="/build" className={cn(buttonVariants({ size: "lg" }))}>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { OmnqorLogo } from "@/components/brand/logo";
 import { PageHero, Section, SectionHeading } from "@/components/shared/section";
+import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why OMNQOR exists—the philosophy behind the name, our mission, and a long-term ambition to develop technology products and businesses.",
+    "Why OMNQOR exists—our philosophy, mission, and ambition to build technology products and businesses together.",
   alternates: { canonical: "/about" },
 };
 
@@ -15,7 +16,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Why OMNQOR exists"
-        description="OMNQOR exists to bring talented people, powerful technology, and ambitious ideas together—so we can build things that would be impossible individually."
+        description={brand.mission}
       />
 
       <Section>
@@ -27,27 +28,24 @@ export default function AboutPage() {
             <SectionHeading
               eyebrow="Name"
               title="OMNI + CORE"
-              description="OMNI speaks to broad reach, interconnected capabilities, and limitless possibility. CORE is the foundation that powers everything. Together they name a company built to connect capability at the center of what comes next."
+              description="OMNI is breadth—interconnected capability and open possibility. CORE is the foundation that powers everything. Together they define a company built to sit at the center of what comes next."
             />
           </div>
         </div>
       </Section>
 
-      <Section className="border-y border-omnqor-border bg-omnqor-elevated/50">
+      <Section className="border-y border-white/[0.06] bg-omnqor-elevated/50">
         <div className="grid gap-10 md:grid-cols-2">
           <article>
             <h2 className="font-display text-2xl font-semibold">Mission</h2>
             <p className="mt-4 text-sm leading-relaxed text-omnqor-muted sm:text-base">
-              Engineer software, products, and collaborative systems that help
-              exceptional people work together with clarity and ambition.
+              {brand.mission}
             </p>
           </article>
           <article>
             <h2 className="font-display text-2xl font-semibold">Vision</h2>
             <p className="mt-4 text-sm leading-relaxed text-omnqor-muted sm:text-base">
-              Become a durable technology company and innovation ecosystem—where
-              developers, founders, and businesses can form teams, ship products,
-              and grow ventures with shared standards of excellence.
+              {brand.vision}
             </p>
           </article>
         </div>
@@ -56,15 +54,15 @@ export default function AboutPage() {
       <Section>
         <SectionHeading
           eyebrow="Standards"
-          title="Engineering excellence is non-negotiable"
-          description="We treat architecture, security, maintainability, and honest communication as core product qualities—not afterthoughts."
+          title="Engineering excellence is the baseline"
+          description="Architecture, security, maintainability, and clear communication are product qualities—not optional extras."
         />
         <ul className="grid gap-4 sm:grid-cols-2">
           {[
-            "Prefer clear systems over clever shortcuts",
-            "Validate assumptions with working software",
-            "Document decisions that matter",
-            "Protect user data and administrative trust boundaries",
+            "Design systems that stay clear under complexity",
+            "Prove ideas with working software",
+            "Document decisions that shape the product",
+            "Protect data, access, and operational trust",
           ].map((item) => (
             <li
               key={item}
@@ -76,15 +74,14 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      <Section className="border-t border-omnqor-border">
+      <Section className="border-t border-white/[0.06]">
         <SectionHeading
-          eyebrow="Collective intelligence"
-          title="Collaboration as infrastructure"
-          description="OMNQOR is designed as more than a single product team. The long-term ambition is to develop technology products and businesses by connecting skilled people around shared goals—with Network, Labs, Ventures, and Systems as the structure for that work."
+          eyebrow="Ambition"
+          title="Products, people, and ventures—connected"
+          description="OMNQOR is more than a single product team. Through Network, Labs, Ventures, and Systems, we are building the structure to develop technology, form teams, and grow businesses around shared goals."
         />
-        <p className="max-w-3xl text-sm leading-relaxed text-omnqor-muted">
-          We do not invent company history, founders, awards, or achievements.
-          Progress will be published when it is real.
+        <p className="max-w-3xl text-base font-light leading-relaxed text-omnqor-muted">
+          Engineering. Intelligence. Innovation. Together.
         </p>
       </Section>
     </>

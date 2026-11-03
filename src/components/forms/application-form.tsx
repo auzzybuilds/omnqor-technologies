@@ -243,8 +243,7 @@ export function ApplicationForm() {
         {isSubmitting ? "Submitting…" : "Submit application"}
       </Button>
       <p className="text-xs text-omnqor-subtle">
-        Success is shown only after the server confirms storage. We never claim
-        an application was submitted without confirmation.
+        You will see a confirmation once your application is received.
       </p>
     </form>
   );

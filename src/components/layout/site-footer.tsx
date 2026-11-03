@@ -9,8 +9,8 @@ export function SiteFooter() {
         <div className="space-y-5">
           <OmnqorWordmark />
           <p className="max-w-sm text-sm leading-relaxed text-omnqor-muted">
-            A technology company and innovation ecosystem. Engineering.
-            Intelligence. Innovation. Together.
+            A software company and innovation ecosystem—bringing people,
+            technology, and ambitious ideas together to build what comes next.
           </p>
         </div>
 

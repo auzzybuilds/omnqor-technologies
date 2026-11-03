@@ -8,7 +8,7 @@ import { listPublicProjects } from "@/lib/store/local-store";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Software and products developed by OMNQOR—concept and internal work clearly marked. No invented completed projects.",
+    "Software and products from OMNQOR Systems—concepts and releases with clear status.",
   alternates: { canonical: "/projects" },
 };
 
@@ -19,19 +19,19 @@ export default async function ProjectsPage() {
     <>
       <PageHero
         eyebrow="Projects"
-        title="Showcase without fiction"
-        description="Public project entries appear here when they are ready to discuss. Concept work is labeled. Completed products are not invented."
+        title="What we are building"
+        description="Products, platforms, and technical work from OMNQOR Systems. Status is labeled clearly as each initiative moves forward."
       />
 
       <Section>
         {projects.length === 0 ? (
-          <div className="border border-dashed border-omnqor-border-strong bg-omnqor-panel/20 px-6 py-16 text-center">
+          <div className="border border-dashed border-white/15 bg-omnqor-panel/20 px-6 py-16 text-center">
             <h2 className="font-display text-2xl font-semibold">
-              No public releases yet
+              Projects coming soon
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-sm text-omnqor-muted">
-              OMNQOR Systems is in development. When products or open concepts
-              are ready for public detail, they will be listed here.
+              OMNQOR Systems is in active development. Product pages will appear
+              here as concepts and releases are ready to share.
             </p>
           </div>
         ) : (
@@ -40,19 +40,19 @@ export default async function ProjectsPage() {
               <Link
                 key={project.id}
                 href={`/projects/${project.slug}`}
-                className="group border border-omnqor-border bg-omnqor-panel/20 p-6 transition-colors hover:border-omnqor-border-strong"
+                className="group border border-white/[0.08] bg-omnqor-panel/20 p-6 transition-colors hover:border-white/20"
               >
                 <div
-                  className="mb-5 flex h-36 items-center justify-center border border-omnqor-border bg-[linear-gradient(135deg,#0c0e12,#12151c_45%,rgba(0,122,255,0.18))]"
+                  className="mb-5 flex h-36 items-center justify-center border border-white/[0.06] bg-[linear-gradient(135deg,#0c0e12,#12151c_45%,rgba(0,122,255,0.18))]"
                   aria-hidden="true"
                 >
                   <span className="font-display text-xs tracking-[0.2em] text-omnqor-subtle">
-                    PREVIEW
+                    OMNQOR SYSTEMS
                   </span>
                 </div>
                 <div className="mb-3 flex flex-wrap gap-2">
                   <Badge tone={project.isConcept ? "warning" : "accent"}>
-                    {project.isConcept ? "Concept / demo" : project.status}
+                    {project.isConcept ? "Concept" : project.status}
                   </Badge>
                 </div>
                 <h2 className="font-display text-xl font-semibold group-hover:text-white">

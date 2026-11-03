@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Ecosystem",
   description:
-    "OMNQOR Network, Labs, Ventures, and Systems—planned and developing initiatives that form the OMNQOR innovation ecosystem.",
+    "OMNQOR Network, Labs, Ventures, and Systems—the four pillars of the OMNQOR innovation ecosystem.",
   alternates: { canonical: "/ecosystem" },
 };
 
@@ -18,8 +18,8 @@ export default function EcosystemPage() {
     <>
       <PageHero
         eyebrow="Ecosystem"
-        title="One company. Four developing pillars."
-        description="OMNQOR is building an interconnected ecosystem for people and software. Each pillar below is planned or in development—not falsely presented as a finished operating product."
+        title="One company. Four pillars."
+        description="OMNQOR is building an interconnected ecosystem for people and software—so talent, technology, and ambitious ideas can move from collaboration to product to venture."
       />
 
       <Section>
@@ -28,7 +28,7 @@ export default function EcosystemPage() {
             <article
               key={pillar.id}
               id={pillar.id}
-              className="grid gap-6 border border-omnqor-border bg-omnqor-panel/20 p-6 sm:p-8 lg:grid-cols-[140px_1fr]"
+              className="grid gap-6 border border-white/[0.08] bg-omnqor-panel/20 p-6 sm:p-8 lg:grid-cols-[140px_1fr]"
             >
               <div className="space-y-3">
                 <p className="font-mono text-xs text-omnqor-subtle">
@@ -52,19 +52,18 @@ export default function EcosystemPage() {
         </div>
       </Section>
 
-      <Section className="border-t border-omnqor-border">
+      <Section className="border-t border-white/[0.06]">
         <div className="max-w-2xl space-y-5">
           <h2 className="font-display text-3xl font-semibold">
-            Architecture ready for a collaboration platform
+            Built to grow into a collaboration platform
           </h2>
           <p className="text-omnqor-muted">
-            The website is structured so Network can later expand into
-            registration, profiles, skills, project spaces, messaging, and
-            moderation. Those features are intentionally not mocked on the
-            public site.
+            Network is designed to expand into profiles, skills, project spaces,
+            team formation, and collaboration tools. The public site is the
+            foundation—the platform comes as the ecosystem matures.
           </p>
           <Link href="/build" className={cn(buttonVariants({ size: "lg" }))}>
-            Join the build
+            Build with OMNQOR
           </Link>
         </div>
       </Section>
