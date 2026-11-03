@@ -2,23 +2,23 @@
 
 :root {
   --omnqor-black: #000000;
-  --omnqor-bg: #050506;
-  --omnqor-bg-elevated: #0a0a0c;
+  --omnqor-bg: #030304;
+  --omnqor-bg-elevated: #09090b;
   --omnqor-bg-panel: #101014;
   --omnqor-bg-soft: #16161c;
-  --omnqor-border: rgba(255, 255, 255, 0.07);
-  --omnqor-border-strong: rgba(255, 255, 255, 0.14);
+  --omnqor-border: rgba(255, 255, 255, 0.08);
+  --omnqor-border-strong: rgba(255, 255, 255, 0.16);
   --omnqor-silver: #e8eaed;
   --omnqor-text: #f5f6f7;
   --omnqor-text-muted: #9b9fa8;
   --omnqor-text-subtle: #6a6f7a;
   --omnqor-accent: #007aff;
   --omnqor-accent-bright: #1a8cff;
-  --omnqor-accent-soft: rgba(0, 122, 255, 0.12);
+  --omnqor-accent-soft: rgba(0, 122, 255, 0.14);
   --omnqor-success: #3ecf8e;
   --omnqor-danger: #f07178;
   --omnqor-warning: #e6b450;
-  --omnqor-grid: rgba(255, 255, 255, 0.028);
+  --omnqor-grid: rgba(255, 255, 255, 0.03);
   --background: var(--omnqor-bg);
   --foreground: var(--omnqor-text);
 }
@@ -70,7 +70,7 @@ body {
 
 .font-display {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .font-brand {
@@ -79,20 +79,27 @@ body {
   text-transform: uppercase;
 }
 
+.text-metallic {
+  background: linear-gradient(180deg, #ffffff 10%, #c8ccd4 48%, #8f95a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .omnqor-shell {
-  width: min(1120px, calc(100% - 2rem));
+  width: min(1200px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
 @media (min-width: 640px) {
   .omnqor-shell {
-    width: min(1120px, calc(100% - 3rem));
+    width: min(1200px, calc(100% - 3rem));
   }
 }
 
 @media (min-width: 1024px) {
   .omnqor-shell {
-    width: min(1180px, calc(100% - 4rem));
+    width: min(1200px, calc(100% - 4rem));
   }
 }
 
@@ -101,8 +108,8 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.14) 20%,
-    rgba(255, 255, 255, 0.14) 80%,
+    rgba(255, 255, 255, 0.16) 18%,
+    rgba(255, 255, 255, 0.16) 82%,
     transparent
   );
 }
@@ -111,26 +118,44 @@ body {
   background-image:
     linear-gradient(to right, var(--omnqor-grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--omnqor-grid) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 15%, transparent 78%);
 }
 
 .omnqor-hero-atmosphere {
   background:
-    radial-gradient(ellipse 55% 45% at 50% 35%, rgba(0, 122, 255, 0.16), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 50% 70%, rgba(255, 255, 255, 0.03), transparent 70%),
-    linear-gradient(180deg, #000 0%, #050506 55%, #07080a 100%);
+    radial-gradient(ellipse 50% 42% at 50% 32%, rgba(0, 122, 255, 0.2), transparent 68%),
+    radial-gradient(ellipse 30% 24% at 18% 70%, rgba(255, 255, 255, 0.035), transparent 70%),
+    radial-gradient(ellipse 28% 22% at 82% 65%, rgba(0, 122, 255, 0.08), transparent 70%),
+    linear-gradient(180deg, #000 0%, #030304 52%, #07080a 100%);
 }
 
 .omnqor-scan {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(0, 122, 255, 0.035) 50%,
+    rgba(0, 122, 255, 0.04) 50%,
     transparent 100%
   );
-  background-size: 100% 220%;
-  animation: omnqor-scan 9s ease-in-out infinite;
+  background-size: 100% 240%;
+  animation: omnqor-scan 10s ease-in-out infinite;
+}
+
+.omnqor-core-spotlight {
+  background: radial-gradient(
+    480px circle at var(--mx) var(--my),
+    rgba(0, 122, 255, 0.14),
+    transparent 45%
+  );
+  transition: background 80ms linear;
+}
+
+.omnqor-hex-pulse {
+  animation: omnqor-hex-pulse 3.8s ease-in-out infinite;
+}
+
+.omnqor-marquee {
+  animation: omnqor-marquee 38s linear infinite;
 }
 
 @keyframes omnqor-scan {
@@ -146,7 +171,7 @@ body {
 @keyframes omnqor-fade-up {
   from {
     opacity: 0.01;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -154,8 +179,49 @@ body {
   }
 }
 
+@keyframes omnqor-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes omnqor-hex-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes omnqor-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes omnqor-rise-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .animate-omnqor-fade-up {
-  animation: omnqor-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: omnqor-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-omnqor-orbit {
+  animation: omnqor-orbit 42s linear infinite;
 }
 
 .animate-delay-1 {
@@ -165,10 +231,15 @@ body {
   animation-delay: 0.2s;
 }
 .animate-delay-3 {
-  animation-delay: 0.3s;
+  animation-delay: 0.32s;
 }
 .animate-delay-4 {
-  animation-delay: 0.4s;
+  animation-delay: 0.44s;
+}
+
+.omnqor-rise-line {
+  transform-origin: left center;
+  animation: omnqor-rise-line 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -176,7 +247,11 @@ body {
     scroll-behavior: auto;
   }
   .animate-omnqor-fade-up,
-  .omnqor-scan {
+  .omnqor-scan,
+  .animate-omnqor-orbit,
+  .omnqor-hex-pulse,
+  .omnqor-marquee,
+  .omnqor-rise-line {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -210,7 +285,7 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.35rem;
+  bottom: -0.4rem;
   height: 1px;
   background: var(--omnqor-accent);
 }

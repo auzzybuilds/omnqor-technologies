@@ -41,7 +41,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-omnqor-text sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+      <h2 className="font-display text-3xl font-semibold tracking-tight text-omnqor-text sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08]">
         {title}
       </h2>
       {description ? (
@@ -49,6 +49,7 @@ export function SectionHeading({
           {description}
         </p>
       ) : null}
+      <div className="omnqor-rise-line h-px w-16 bg-omnqor-accent/70" />
     </div>
   );
 }
@@ -65,7 +66,8 @@ export function PageHero({
   return (
     <div className="relative overflow-hidden border-b border-white/[0.06]">
       <div className="omnqor-hero-atmosphere absolute inset-0" />
-      <div className="omnqor-grid-bg absolute inset-0 opacity-80" />
+      <div className="omnqor-grid-bg absolute inset-0" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-omnqor-accent/40 to-transparent" />
       <div className="omnqor-shell relative py-20 sm:py-24 lg:py-28">
         {eyebrow ? (
           <p className="mb-5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-omnqor-accent">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OmnqorLogo } from "@/components/brand/logo";
+import { HexField } from "@/components/brand/hex-field";
 import { PageHero, Section, SectionHeading } from "@/components/shared/section";
 import { brand } from "@/lib/brand";
 
@@ -20,11 +21,14 @@ export default function AboutPage() {
       />
 
       <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          <div className="border border-white/[0.08] bg-black px-6 py-10 sm:px-10">
-            <OmnqorLogo sizes="(max-width: 1024px) 90vw, 480px" />
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+          <div className="relative overflow-hidden border border-white/[0.08] bg-black">
+            <HexField className="opacity-60" />
+            <div className="relative px-6 py-12 sm:px-10 sm:py-16">
+              <OmnqorLogo sizes="(max-width: 1024px) 90vw, 520px" />
+            </div>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-5">
             <SectionHeading
               eyebrow="Name"
               title="OMNI + CORE"
@@ -34,17 +38,21 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section className="border-y border-white/[0.06] bg-omnqor-elevated/50">
-        <div className="grid gap-10 md:grid-cols-2">
-          <article>
-            <h2 className="font-display text-2xl font-semibold">Mission</h2>
-            <p className="mt-4 text-sm leading-relaxed text-omnqor-muted sm:text-base">
+      <Section className="border-y border-white/[0.06] bg-black">
+        <div className="grid gap-6 md:grid-cols-2">
+          <article className="border border-white/[0.08] bg-omnqor-elevated/50 p-8">
+            <p className="text-[0.7rem] uppercase tracking-[0.2em] text-omnqor-accent">
+              Mission
+            </p>
+            <p className="mt-5 text-lg font-light leading-relaxed text-omnqor-silver">
               {brand.mission}
             </p>
           </article>
-          <article>
-            <h2 className="font-display text-2xl font-semibold">Vision</h2>
-            <p className="mt-4 text-sm leading-relaxed text-omnqor-muted sm:text-base">
+          <article className="border border-white/[0.08] bg-omnqor-elevated/50 p-8">
+            <p className="text-[0.7rem] uppercase tracking-[0.2em] text-omnqor-accent">
+              Vision
+            </p>
+            <p className="mt-5 text-lg font-light leading-relaxed text-omnqor-silver">
               {brand.vision}
             </p>
           </article>
@@ -57,21 +65,24 @@ export default function AboutPage() {
           title="Engineering excellence is the baseline"
           description="Architecture, security, maintainability, and clear communication are product qualities—not optional extras."
         />
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2">
           {[
             "Design systems that stay clear under complexity",
             "Prove ideas with working software",
             "Document decisions that shape the product",
             "Protect data, access, and operational trust",
-          ].map((item) => (
-            <li
+          ].map((item, index) => (
+            <div
               key={item}
-              className="border-l-2 border-omnqor-accent/60 pl-4 text-sm text-omnqor-muted"
+              className="flex gap-4 border border-white/[0.08] bg-black/30 px-5 py-5"
             >
-              {item}
-            </li>
+              <span className="font-mono text-xs text-omnqor-accent">
+                0{index + 1}
+              </span>
+              <p className="text-sm text-omnqor-muted sm:text-base">{item}</p>
+            </div>
           ))}
-        </ul>
+        </div>
       </Section>
 
       <Section className="border-t border-white/[0.06]">
@@ -80,7 +91,7 @@ export default function AboutPage() {
           title="Products, people, and ventures—connected"
           description="OMNQOR is more than a single product team. Through Network, Labs, Ventures, and Systems, we are building the structure to develop technology, form teams, and grow businesses around shared goals."
         />
-        <p className="max-w-3xl text-base font-light leading-relaxed text-omnqor-muted">
+        <p className="font-display text-xl tracking-tight text-omnqor-silver sm:text-2xl">
           Engineering. Intelligence. Innovation. Together.
         </p>
       </Section>
