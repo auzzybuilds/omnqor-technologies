@@ -36,7 +36,7 @@ export default async function HomePage() {
         <div className="omnqor-grid-bg absolute inset-0" />
         <div className="omnqor-scan pointer-events-none absolute inset-0" />
 
-        <div className="omnqor-shell relative py-12 sm:py-16 lg:py-20">
+        <div className="omnqor-shell relative py-8 sm:py-10 lg:py-12">
           <div className="mx-auto max-w-5xl text-center">
             <div className="animate-omnqor-fade-up inline-flex items-center gap-3 rounded-sm border border-white/10 bg-white/[0.02] px-4 py-2 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-omnqor-accent shadow-[0_0_12px_rgba(0,122,255,0.8)]" />
@@ -45,17 +45,17 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="animate-omnqor-fade-up animate-delay-1 mt-8 sm:mt-10">
+            <div className="animate-omnqor-fade-up animate-delay-1 mt-5 sm:mt-6">
               <h1 className="sr-only">{brand.tagline}</h1>
               <HeroVisual />
             </div>
 
-            <p className="animate-omnqor-fade-up animate-delay-2 mx-auto mt-8 max-w-2xl text-[1.05rem] font-light leading-relaxed text-omnqor-muted sm:mt-10 sm:text-xl">
+            <p className="animate-omnqor-fade-up animate-delay-2 mx-auto mt-5 max-w-2xl text-base font-light leading-relaxed text-omnqor-muted sm:mt-6 sm:text-lg">
               We bring exceptional people, emerging technologies, and ambitious
               ideas together to engineer what comes next.
             </p>
 
-            <div className="animate-omnqor-fade-up animate-delay-3 mt-9 flex flex-col items-stretch justify-center gap-3 sm:mt-11 sm:flex-row sm:items-center">
+            <div className="animate-omnqor-fade-up animate-delay-3 mt-6 flex flex-col items-stretch justify-center gap-3 sm:mt-7 sm:flex-row sm:items-center">
               <Link
                 href="/ecosystem"
                 className={cn(buttonVariants({ size: "lg" }), "sm:min-w-[180px]")}
@@ -74,7 +74,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="animate-omnqor-fade-up animate-delay-4 mt-14 grid gap-3 sm:mt-16 sm:grid-cols-3 lg:mt-20">
+          <div className="animate-omnqor-fade-up animate-delay-4 mt-8 grid gap-3 sm:mt-10 sm:grid-cols-3">
             {[
               {
                 label: "Build",
