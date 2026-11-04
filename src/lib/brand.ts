@@ -1,62 +1,88 @@
 export const brand = {
   name: "OMNQOR Technologies",
   shortName: "OMNQOR",
-  tagline: "THE CORE OF WHAT'S NEXT.",
-  secondary: "Engineering. Intelligence. Innovation. Together.",
+  tagline: "The Core of What's Next.",
+  taglineUpper: "THE CORE OF WHAT'S NEXT.",
+  secondary: "Engineering intelligent software for a world that never stands still.",
   description:
-    "OMNQOR Technologies is a software company and innovation ecosystem. We bring developers, engineers, founders, and businesses together to build products, collaborate on ambitious work, and launch new ventures.",
+    "OMNQOR is a next-generation software and AI technology company focused on building purposeful systems—intelligent applications, automation, and digital infrastructure engineered for lasting value.",
   supportEmail: "hello@omnqor.com",
+  /** Placeholder — replace with production contact details. */
+  supportPhone: "+1 (000) 000-0000",
   mission:
-    "Bring talented people, powerful technology, and ambitious ideas together to build what would be impossible alone.",
+    "Build purposeful technology that solves complex problems and creates meaningful long-term value.",
   vision:
-    "A lasting technology company where exceptional people form teams, ship software, and grow ventures from a shared foundation of engineering excellence.",
+    "A forward-thinking software and AI company where intelligent systems, precise engineering, and ambitious ideas work together to build beyond today.",
 } as const;
 
 export const navLinks = [
+  { href: "/#technology", label: "Technology" },
+  { href: "/#solutions", label: "Solutions" },
   { href: "/about", label: "About" },
-  { href: "/ecosystem", label: "Ecosystem" },
-  { href: "/build", label: "Build With Us" },
-  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const ecosystemPillars = [
+export const technologyPillars = [
   {
-    id: "network",
-    name: "OMNQOR Network",
-    status: "In development",
+    id: "software",
+    title: "Software engineering",
     summary:
-      "Where developers and technical professionals connect, share knowledge, find collaborators, and form teams.",
-    detail:
-      "Network is the people layer of OMNQOR—profiles, skills, collaboration spaces, and pathways to form teams around real work. We are designing it as durable infrastructure for the ecosystem, not a disposable chat room.",
+      "Typed systems, durable architecture, and production-minded delivery for products that have to hold up.",
   },
   {
-    id: "labs",
-    name: "OMNQOR Labs",
-    status: "In development",
+    id: "ai",
+    title: "AI systems",
     summary:
-      "Where ideas are pressure-tested through research, experimentation, and engineering.",
-    detail:
-      "Labs is the environment for prototypes, applied research, and technical exploration. The goal is simple: turn promising ideas into working systems with rigorous standards before they become products or ventures.",
+      "Practical intelligence layered into products—models, pipelines, and interfaces designed for real workflows.",
   },
   {
-    id: "ventures",
-    name: "OMNQOR Ventures",
-    status: "Planned",
+    id: "automation",
+    title: "Automation",
     summary:
-      "Where strong technical ideas become real businesses.",
-    detail:
-      "Ventures is our planned path from concept to company—helping technical founders and teams inside the OMNQOR ecosystem build, launch, and scale products with structure and support.",
+      "Operational systems that remove friction, connect tools, and keep complex processes reliable.",
   },
   {
-    id: "systems",
-    name: "OMNQOR Systems",
-    status: "In development",
+    id: "infrastructure",
+    title: "Digital infrastructure",
     summary:
-      "Software products, platforms, and infrastructure built and operated by OMNQOR.",
-    detail:
-      "Systems is the product arm of the company—tools, platforms, and SaaS that OMNQOR engineers and ships.",
+      "Platforms and foundations that scale cleanly—secure defaults, clear interfaces, long-term maintainability.",
   },
+] as const;
+
+export const solutions = [
+  {
+    id: "ai-apps",
+    title: "AI-powered applications",
+    summary:
+      "Product experiences that use intelligence where it creates clarity—not noise—across customer and internal workflows.",
+  },
+  {
+    id: "automation",
+    title: "Intelligent automation",
+    summary:
+      "End-to-end automation that connects people, data, and systems with measurable operational leverage.",
+  },
+  {
+    id: "custom-software",
+    title: "Custom software development",
+    summary:
+      "Bespoke platforms and tools engineered around your constraints, standards, and growth path.",
+  },
+  {
+    id: "platforms",
+    title: "Digital platforms & infrastructure",
+    summary:
+      "Composable platforms and infrastructure that support products, teams, and evolving technical requirements.",
+  },
+] as const;
+
+export const inquiryCategories = [
+  "Project inquiry",
+  "Business partnership",
+  "Product or engineering inquiry",
+  "Press / media",
+  "Careers question",
+  "General",
 ] as const;
 
 export const roles = [
@@ -82,14 +108,6 @@ export const experienceLevels = [
   "10+ years",
 ] as const;
 
-export const inquiryCategories = [
-  "Business partnership",
-  "Product or engineering inquiry",
-  "Press / media",
-  "Careers question",
-  "General",
-] as const;
-
 export const applicationStatuses = [
   "new",
   "reviewing",
@@ -99,3 +117,42 @@ export const applicationStatuses = [
 ] as const;
 
 export type ApplicationStatus = (typeof applicationStatuses)[number];
+
+/** Legacy ecosystem content retained for /ecosystem redirects and internal reference. */
+export const ecosystemPillars = [
+  {
+    id: "network",
+    name: "OMNQOR Network",
+    status: "In development",
+    summary:
+      "Where developers and technical professionals connect, share knowledge, find collaborators, and form teams.",
+    detail:
+      "Network is the people layer of OMNQOR—profiles, skills, collaboration spaces, and pathways to form teams around real work.",
+  },
+  {
+    id: "labs",
+    name: "OMNQOR Labs",
+    status: "In development",
+    summary:
+      "Where ideas are pressure-tested through research, experimentation, and engineering.",
+    detail:
+      "Labs is the environment for prototypes, applied research, and technical exploration.",
+  },
+  {
+    id: "ventures",
+    name: "OMNQOR Ventures",
+    status: "Planned",
+    summary: "Where strong technical ideas become real businesses.",
+    detail:
+      "Ventures is our planned path from concept to company inside the OMNQOR ecosystem.",
+  },
+  {
+    id: "systems",
+    name: "OMNQOR Systems",
+    status: "In development",
+    summary:
+      "Software products, platforms, and infrastructure built and operated by OMNQOR.",
+    detail:
+      "Systems is the product arm of the company—tools, platforms, and SaaS that OMNQOR engineers and ships.",
+  },
+] as const;

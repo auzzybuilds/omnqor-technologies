@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase,
     title: {
-      default: `${brand.shortName} Technologies — ${brand.tagline}`,
+      default: `${brand.shortName} — ${brand.tagline}`,
       template: `%s · ${brand.shortName}`,
     },
     description: brand.description,
@@ -58,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: "OMNQOR Technologies — THE CORE OF WHAT'S NEXT.",
+          alt: `OMNQOR — ${brand.tagline}`,
           type: "image/png",
         },
       ],

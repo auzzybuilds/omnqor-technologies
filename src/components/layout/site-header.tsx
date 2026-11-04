@@ -6,10 +6,17 @@ import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { OmnqorWordmark } from "@/components/brand/logo";
+import { buttonVariants } from "@/components/ui/button";
 import { navLinks } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const emptySubscribe = () => () => {};
+
+function linkIsActive(pathname: string, href: string) {
+  // Hash section links are not "page-active"; only mark discrete routes.
+  if (href.includes("#")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -28,14 +35,11 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!open) return;
-
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
-
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previous;
@@ -48,7 +52,7 @@ export function SiteHeader() {
       ? createPortal(
           <div
             id={menuId}
-            className="fixed inset-0 z-[200] flex flex-col bg-black lg:hidden"
+            className="fixed inset-0 z-[200] flex flex-col bg-[#050505] lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation"
@@ -75,12 +79,19 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className={cn(
                     "rounded-sm px-2 py-3.5 text-lg text-omnqor-muted transition-colors hover:text-omnqor-text",
-                    pathname === link.href && "text-omnqor-text",
+                    linkIsActive(pathname, link.href) && "text-omnqor-text",
                   )}
                 >
                   {link.label}
                 </Link>
               ))}
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className={cn(buttonVariants({ size: "lg" }), "mt-4")}
+              >
+                Start a Project
+              </Link>
             </nav>
           </div>,
           document.body,
@@ -98,13 +109,22 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                data-active={pathname === link.href || pathname.startsWith(`${link.href}/`)}
+                data-active={linkIsActive(pathname, link.href)}
                 className="omnqor-link rounded-sm text-[0.78rem] font-medium tracking-[0.06em] focus-ring"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
+
+          <div className="hidden items-center lg:flex">
+            <Link
+              href="/contact"
+              className={cn(buttonVariants({ size: "sm" }), "min-w-[132px]")}
+            >
+              Start a Project
+            </Link>
+          </div>
 
           <button
             type="button"

@@ -8,9 +8,11 @@ import { HexCoreScene } from "@/components/three/hex-core-scene";
 export function WebGLHero({
   mobile,
   immersive = false,
+  networkPhase = 0,
 }: {
   mobile: boolean;
   immersive?: boolean;
+  networkPhase?: number;
 }) {
   const [scrollInfluence, setScrollInfluence] = useState(0);
 
@@ -38,9 +40,9 @@ export function WebGLHero({
   return (
     <div className="relative h-full w-full">
       <Canvas
-        dpr={mobile ? [1, 1.25] : [1, 2]}
+        dpr={mobile ? [1, 1.25] : [1, 1.85]}
         camera={{
-          position: [0, 0.08, mobile ? 5.6 : 4.6],
+          position: [0, 0.08, mobile ? 5.5 : 4.5],
           fov: 40,
           near: 0.1,
           far: 48,
@@ -52,25 +54,23 @@ export function WebGLHero({
           stencil: false,
           depth: true,
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.28,
+          toneMappingExposure: 1.2,
         }}
         style={{ touchAction: "none" }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x000000, 0);
           gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.28;
+          gl.toneMappingExposure = 1.2;
         }}
       >
         <Suspense fallback={null}>
           <HexCoreScene
             mobile={mobile}
             scrollInfluence={immersive ? scrollInfluence : 0}
+            networkPhase={networkPhase}
           />
         </Suspense>
       </Canvas>
-      {!immersive ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--omnqor-bg)] to-transparent lg:h-16" />
-      ) : null}
     </div>
   );
 }

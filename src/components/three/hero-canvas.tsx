@@ -7,6 +7,7 @@ import { HeroStageFallback } from "@/components/brand/hero-stage";
 type SceneProps = {
   mobile: boolean;
   immersive?: boolean;
+  networkPhase?: number;
 };
 
 function subscribeMobile(onStoreChange: () => void) {
@@ -27,7 +28,13 @@ function getMobileServerSnapshot() {
   return false;
 }
 
-export function HeroCanvas({ immersive = false }: { immersive?: boolean }) {
+export function HeroCanvas({
+  immersive = false,
+  networkPhase = 0,
+}: {
+  immersive?: boolean;
+  networkPhase?: number;
+}) {
   const mobile = useSyncExternalStore(
     subscribeMobile,
     getMobileSnapshot,
@@ -64,7 +71,6 @@ export function HeroCanvas({ immersive = false }: { immersive?: boolean }) {
       }
     };
 
-    // Defer capability checks off the effect body to satisfy cascading-render lint.
     const handle = window.setTimeout(() => {
       void boot();
     }, 0);
@@ -80,7 +86,7 @@ export function HeroCanvas({ immersive = false }: { immersive?: boolean }) {
     return (
       <div className="relative h-full w-full overflow-hidden" aria-hidden="true">
         <div className="omnqor-hero-atmosphere absolute inset-0" />
-        <div className="absolute inset-0 animate-pulse bg-[radial-gradient(circle_at_50%_45%,rgba(0,122,255,0.22),transparent_55%)]" />
+        <div className="absolute inset-0 animate-pulse bg-[radial-gradient(circle_at_50%_45%,rgba(0,122,255,0.18),transparent_55%)]" />
       </div>
     );
   }
@@ -89,5 +95,7 @@ export function HeroCanvas({ immersive = false }: { immersive?: boolean }) {
     return <HeroStageFallback />;
   }
 
-  return <Scene mobile={mobile} immersive={immersive} />;
+  return (
+    <Scene mobile={mobile} immersive={immersive} networkPhase={networkPhase} />
+  );
 }

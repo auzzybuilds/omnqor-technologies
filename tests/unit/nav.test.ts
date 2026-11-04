@@ -6,10 +6,9 @@ describe("navigation model", () => {
     const hrefs = navLinks.map((l) => l.href);
     expect(hrefs).toEqual(
       expect.arrayContaining([
+        "/#technology",
+        "/#solutions",
         "/about",
-        "/ecosystem",
-        "/build",
-        "/careers",
         "/contact",
       ]),
     );

@@ -6,21 +6,23 @@ export function SiteFooter() {
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-white/[0.06] bg-black">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-omnqor-accent/40 to-transparent" />
-      <div className="pointer-events-none absolute -left-20 bottom-0 h-48 w-48 rounded-full bg-omnqor-accent/10 blur-3xl" />
-      <div className="omnqor-shell relative grid gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[1.5fr_1fr_1fr]">
-        <div className="space-y-3 sm:space-y-5">
+      <div className="omnqor-shell relative grid gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="space-y-4">
           <OmnqorWordmark />
           <p className="max-w-sm text-sm leading-relaxed text-omnqor-muted">
-            A software company and innovation ecosystem—bringing people,
-            technology, and ambitious ideas together to build what comes next.
+            {brand.tagline}
+          </p>
+          <p className="max-w-sm text-sm font-light leading-relaxed text-omnqor-subtle">
+            A next-generation software and AI company building purposeful
+            technology for lasting value.
           </p>
         </div>
 
         <div>
-          <h2 className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle sm:mb-5">
-            Company
+          <h2 className="mb-4 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle">
+            Navigate
           </h2>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-omnqor-muted sm:block sm:space-y-3">
+          <ul className="space-y-3 text-sm text-omnqor-muted">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -31,30 +33,22 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle sm:mb-5">
-            Contact
-          </h2>
-          <ul className="space-y-2 text-sm text-omnqor-muted sm:space-y-3">
             <li>
               <Link
                 href="/contact"
                 className="transition-colors hover:text-omnqor-text"
               >
-                Business inquiries
+                Start a Project
               </Link>
             </li>
-            <li>
-              <Link
-                href="/build"
-                className="transition-colors hover:text-omnqor-text"
-              >
-                Apply to build
-              </Link>
-            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-4 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle">
+            Contact
+          </h2>
+          <ul className="space-y-3 text-sm text-omnqor-muted">
             <li>
               <a
                 href={`mailto:${brand.supportEmail}`}
@@ -62,6 +56,17 @@ export function SiteFooter() {
               >
                 {brand.supportEmail}
               </a>
+            </li>
+            <li className="text-omnqor-subtle">
+              Phone placeholder: {brand.supportPhone}
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                className="transition-colors hover:text-omnqor-text"
+              >
+                Project inquiries
+              </Link>
             </li>
           </ul>
         </div>
@@ -76,8 +81,8 @@ export function SiteFooter() {
               reserved.
             </p>
           </div>
-          <p className="font-display text-[0.65rem] font-medium uppercase tracking-[0.22em] text-omnqor-muted">
-            The core of what&apos;s next.
+          <p className="font-display text-[0.65rem] font-medium uppercase tracking-[0.2em] text-omnqor-muted">
+            {brand.tagline}
           </p>
         </div>
       </div>

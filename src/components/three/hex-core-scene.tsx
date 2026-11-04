@@ -7,31 +7,31 @@ import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import * as THREE from "three";
 
 const ACCENT = "#007AFF";
-const SILVER = "#dbe1ea";
-const CHROME = "#f4f6fa";
+const SILVER = "#e8eaed";
+const METAL = "#c8ced8";
 
-function hexPoints(radius: number) {
+function hexRingPoints(radius: number, z = 0) {
   return Array.from({ length: 6 }, (_, i) => {
     const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
-    return new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0);
+    return new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, z);
   });
 }
 
-function HexRim({
+function HexFrame({
   radius,
-  thickness = 0.085,
-  depth = 0.15,
+  thickness = 0.045,
+  depth = 0.09,
   color = SILVER,
-  forceAccent = false,
+  emissiveIntensity = 0.04,
 }: {
   radius: number;
   thickness?: number;
   depth?: number;
   color?: string;
-  forceAccent?: boolean;
+  emissiveIntensity?: number;
 }) {
-  const parts = useMemo(() => {
-    const pts = hexPoints(radius);
+  const segments = useMemo(() => {
+    const pts = hexRingPoints(radius);
     return pts.map((start, i) => {
       const end = pts[(i + 1) % 6]!;
       const mid = start.clone().add(end).multiplyScalar(0.5);
@@ -40,110 +40,161 @@ function HexRim({
         new THREE.Vector3(1, 0, 0),
         dir.clone().normalize(),
       );
-      return {
-        mid,
-        length: dir.length(),
-        quat,
-        accent: forceAccent || i === 1 || i === 4,
-      };
+      return { mid, length: dir.length(), quat };
     });
-  }, [radius, forceAccent]);
+  }, [radius]);
 
   return (
     <group>
-      {parts.map((part, i) => {
-        const isAccent = part.accent;
-        return (
-          <mesh
-            key={i}
-            position={[part.mid.x, part.mid.y, part.mid.z]}
-            quaternion={part.quat}
-          >
-            <boxGeometry
-              args={[part.length + thickness * 0.45, thickness, depth]}
-            />
-            <meshStandardMaterial
-              color={isAccent ? ACCENT : color}
-              metalness={isAccent ? 0.65 : 0.85}
-              roughness={isAccent ? 0.28 : 0.22}
-              emissive={isAccent ? ACCENT : "#1a1d24"}
-              emissiveIntensity={isAccent ? 0.7 : 0.08}
-            />
-          </mesh>
-        );
-      })}
-      {hexPoints(radius).map((p, i) => {
-        const isAccent = forceAccent || i === 1 || i === 4;
-        return (
-          <mesh key={`n-${i}`} position={[p.x, p.y, 0]}>
-            <sphereGeometry args={[thickness * 0.68, 20, 20]} />
-            <meshStandardMaterial
-              color={isAccent ? ACCENT : color}
-              metalness={0.8}
-              roughness={0.2}
-              emissive={isAccent ? ACCENT : "#000"}
-              emissiveIntensity={isAccent ? 0.75 : 0}
-            />
-          </mesh>
-        );
-      })}
+      {segments.map((seg, i) => (
+        <mesh
+          key={i}
+          position={[seg.mid.x, seg.mid.y, seg.mid.z]}
+          quaternion={seg.quat}
+        >
+          <boxGeometry args={[seg.length + thickness * 0.3, thickness, depth]} />
+          <meshStandardMaterial
+            color={color}
+            metalness={0.88}
+            roughness={0.22}
+            emissive={color === ACCENT ? ACCENT : "#10141c"}
+            emissiveIntensity={emissiveIntensity}
+          />
+        </mesh>
+      ))}
+      {hexRingPoints(radius).map((p, i) => (
+        <mesh key={`n-${i}`} position={[p.x, p.y, 0]}>
+          <sphereGeometry args={[thickness * 0.55, 16, 16]} />
+          <meshStandardMaterial
+            color={SILVER}
+            metalness={0.9}
+            roughness={0.18}
+            emissive={i % 3 === 0 ? ACCENT : "#000"}
+            emissiveIntensity={i % 3 === 0 ? 0.55 : 0}
+          />
+        </mesh>
+      ))}
     </group>
   );
 }
 
-function Core() {
-  const shell = useRef<THREE.Mesh>(null);
-  const gem = useRef<THREE.Mesh>(null);
+/** Inner angular circuit paths inspired by the logo’s interlocking geometry. */
+function CircuitCore({ mobile }: { mobile: boolean }) {
+  const group = useRef<THREE.Group>(null);
 
   useFrame((state) => {
-    const t = state.clock.elapsedTime;
-    if (shell.current) {
-      shell.current.rotation.y = t * 0.3;
-      shell.current.rotation.x = 0.5 + Math.sin(t * 0.4) * 0.1;
-    }
-    if (gem.current) {
-      gem.current.rotation.y = -t * 0.55;
-      gem.current.scale.setScalar(1 + Math.sin(t * 2.2) * 0.06);
-    }
+    if (!group.current) return;
+    group.current.rotation.y = state.clock.elapsedTime * 0.18;
+    group.current.rotation.x =
+      0.25 + Math.sin(state.clock.elapsedTime * 0.35) * 0.06;
   });
 
+  const beams = useMemo(() => {
+    const outer = hexRingPoints(0.85);
+    const inner = hexRingPoints(0.42);
+    return outer.map((o, i) => {
+      const inn = inner[i]!;
+      const mid = o.clone().lerp(inn, 0.5);
+      const dir = inn.clone().sub(o);
+      const quat = new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(1, 0, 0),
+        dir.clone().normalize(),
+      );
+      return { mid, length: dir.length(), quat, accent: i === 0 || i === 3 };
+    });
+  }, []);
+
   return (
-    <Float speed={0.9} floatIntensity={0.14} rotationIntensity={0.05}>
-      <mesh ref={shell}>
-        <icosahedronGeometry args={[0.56, 0]} />
-        <meshStandardMaterial
-          color={CHROME}
-          metalness={0.9}
-          roughness={0.18}
-          envMapIntensity={1}
-        />
-      </mesh>
-      <mesh ref={gem}>
-        <octahedronGeometry args={[0.26, 0]} />
-        <meshStandardMaterial
-          color="#4da3ff"
-          metalness={0.45}
-          roughness={0.25}
-          emissive={ACCENT}
-          emissiveIntensity={1.5}
-          toneMapped={false}
-        />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[0.78, 24, 24]} />
-        <meshBasicMaterial
-          color={ACCENT}
-          transparent
-          opacity={0.07}
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-        />
-      </mesh>
+    <Float speed={0.8} floatIntensity={0.12} rotationIntensity={0.04}>
+      <group ref={group}>
+        {beams.map((b, i) => (
+          <mesh
+            key={i}
+            position={[b.mid.x, b.mid.y, b.mid.z]}
+            quaternion={b.quat}
+          >
+            <boxGeometry args={[b.length, mobile ? 0.018 : 0.022, 0.03]} />
+            <meshStandardMaterial
+              color={b.accent ? ACCENT : METAL}
+              metalness={0.85}
+              roughness={0.2}
+              emissive={b.accent ? ACCENT : "#000"}
+              emissiveIntensity={b.accent ? 0.45 : 0}
+            />
+          </mesh>
+        ))}
+
+        {/* Signature blue energy bar — logo-aligned */}
+        <mesh position={[0, 0, 0.02]}>
+          <boxGeometry args={[0.95, 0.07, 0.07]} />
+          <meshStandardMaterial
+            color={ACCENT}
+            metalness={0.4}
+            roughness={0.25}
+            emissive={ACCENT}
+            emissiveIntensity={1.35}
+            toneMapped={false}
+          />
+        </mesh>
+
+        <mesh>
+          <octahedronGeometry args={[0.18, 0]} />
+          <meshStandardMaterial
+            color={SILVER}
+            metalness={0.95}
+            roughness={0.15}
+            emissive={ACCENT}
+            emissiveIntensity={0.25}
+          />
+        </mesh>
+      </group>
     </Float>
   );
 }
 
-function Orbit({
+function seeded(n: number) {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function DataParticles({ count }: { count: number }) {
+  const ref = useRef<THREE.Points>(null);
+  const positions = useMemo(() => {
+    const arr = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const r = 1.4 + seeded(i * 3.1) * 2.4;
+      const theta = seeded(i * 5.7) * Math.PI * 2;
+      const phi = Math.acos(Math.min(Math.max(2 * seeded(i * 9.3) - 1, -1), 1));
+      arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.65;
+      arr[i * 3 + 2] = r * Math.cos(phi) * 0.85;
+    }
+    return arr;
+  }, [count]);
+
+  useFrame((_, delta) => {
+    if (!ref.current) return;
+    ref.current.rotation.y += delta * 0.03;
+  });
+
+  return (
+    <points ref={ref}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.015}
+        color="#9ec5ff"
+        transparent
+        opacity={0.55}
+        sizeAttenuation
+        depthWrite={false}
+      />
+    </points>
+  );
+}
+
+function OrbitRing({
   radius,
   tube,
   color,
@@ -167,13 +218,13 @@ function Orbit({
   return (
     <group ref={ref} rotation={tilt}>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[radius, tube, 24, 140]} />
+        <torusGeometry args={[radius, tube, 20, 128]} />
         <meshStandardMaterial
           color={color}
-          metalness={0.85}
+          metalness={0.9}
           roughness={0.2}
-          emissive={color === ACCENT ? ACCENT : "#111"}
-          emissiveIntensity={color === ACCENT ? 0.35 : 0.04}
+          emissive={color === ACCENT ? ACCENT : "#0a0a0c"}
+          emissiveIntensity={color === ACCENT ? 0.2 : 0.03}
         />
       </mesh>
     </group>
@@ -188,29 +239,35 @@ function Structure({ mobile }: { mobile: boolean }) {
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
     if (outer.current) {
-      outer.current.rotation.z += delta * 0.03;
-      outer.current.rotation.x = 0.12 + Math.sin(t * 0.2) * 0.04;
+      outer.current.rotation.z += delta * 0.025;
+      outer.current.rotation.x = 0.1 + Math.sin(t * 0.18) * 0.03;
     }
     if (mid.current) {
-      mid.current.rotation.z -= delta * 0.05;
-      mid.current.rotation.y = Math.sin(t * 0.15) * 0.08;
+      mid.current.rotation.z -= delta * 0.04;
+      mid.current.rotation.y = Math.sin(t * 0.14) * 0.06;
     }
-    if (inner.current) inner.current.rotation.z += delta * 0.04;
+    if (inner.current) inner.current.rotation.z += delta * 0.03;
   });
 
   return (
     <group>
       <group ref={outer}>
-        <HexRim radius={2.2} thickness={0.08} depth={0.14} color="#c2cad6" />
+        <HexFrame radius={2.05} thickness={0.05} depth={0.1} color={METAL} />
         {!mobile ? (
-          <HexRim radius={2.5} thickness={0.028} depth={0.05} color="#9ec5ff" />
+          <HexFrame
+            radius={2.32}
+            thickness={0.02}
+            depth={0.045}
+            color={ACCENT}
+            emissiveIntensity={0.35}
+          />
         ) : null}
       </group>
-      <group ref={mid} rotation={[0.22, 0.14, 0]}>
-        <HexRim radius={1.6} thickness={0.095} depth={0.17} color={SILVER} />
+      <group ref={mid} rotation={[0.18, 0.1, 0]}>
+        <HexFrame radius={1.48} thickness={0.055} depth={0.12} color={SILVER} />
       </group>
-      <group ref={inner} rotation={[-0.15, -0.1, 0.06]}>
-        <HexRim radius={1.1} thickness={0.1} depth={0.19} color={CHROME} />
+      <group ref={inner} rotation={[-0.12, -0.08, 0.04]}>
+        <HexFrame radius={1.02} thickness={0.06} depth={0.13} color={SILVER} />
       </group>
     </group>
   );
@@ -219,33 +276,34 @@ function Structure({ mobile }: { mobile: boolean }) {
 function CameraRig({
   mobile,
   scrollInfluence = 0,
+  networkPhase = 0,
 }: {
   mobile: boolean;
   scrollInfluence?: number;
+  networkPhase?: number;
 }) {
   const { camera, pointer } = useThree();
-  const base = useMemo(
-    () => ({
-      x: 0,
-      y: 0.08,
-      z: mobile ? 5.6 : 4.6,
-    }),
-    [mobile],
-  );
+  const baseZ = mobile ? 5.5 : 4.5;
 
   useFrame((_, delta) => {
-    const amp = mobile ? 0.06 : 0.28;
+    const amp = mobile ? 0.06 : 0.22;
+    const spread = 1 + networkPhase * 0.35;
     const next = camera.position.clone();
-    next.x = THREE.MathUtils.damp(next.x, base.x + pointer.x * amp, 2.6, delta);
+    next.x = THREE.MathUtils.damp(next.x, pointer.x * amp, 2.6, delta);
     next.y = THREE.MathUtils.damp(
       next.y,
-      base.y + pointer.y * amp * 0.22 - scrollInfluence * 0.12,
+      0.08 + pointer.y * amp * 0.2 - scrollInfluence * 0.15,
       2.6,
       delta,
     );
-    next.z = THREE.MathUtils.damp(next.z, base.z + scrollInfluence * 0.55, 2, delta);
+    next.z = THREE.MathUtils.damp(
+      next.z,
+      baseZ * spread + scrollInfluence * 0.6,
+      2.1,
+      delta,
+    );
     camera.position.copy(next);
-    camera.lookAt(0, -scrollInfluence * 0.04, 0);
+    camera.lookAt(0, -scrollInfluence * 0.05, 0);
   });
 
   return null;
@@ -256,8 +314,8 @@ function Effects({ mobile }: { mobile: boolean }) {
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
       <Bloom
-        intensity={0.55}
-        luminanceThreshold={0.55}
+        intensity={0.4}
+        luminanceThreshold={0.7}
         luminanceSmoothing={0.3}
         mipmapBlur
       />
@@ -269,69 +327,99 @@ export function HexCoreScene({
   mobile = false,
   reduced = false,
   scrollInfluence = 0,
+  networkPhase = 0,
 }: {
   mobile?: boolean;
   reduced?: boolean;
   scrollInfluence?: number;
+  /** 0 = tight core, 1 = expanded network (vision section). */
+  networkPhase?: number;
 }) {
   const root = useRef<THREE.Group>(null);
 
   useFrame((_, delta) => {
-    if (root.current) root.current.rotation.y += delta * 0.012;
+    if (root.current) root.current.rotation.y += delta * 0.01;
   });
+
+  const scale = 1 + networkPhase * 0.28;
 
   return (
     <>
-      <fog attach="fog" args={["#030304", 14, 30]} />
-
-      {/* Bright direct lighting so chrome reads without HDR env maps */}
-      <ambientLight intensity={0.55} />
-      <hemisphereLight intensity={0.55} color="#f5f8ff" groundColor="#0a0c12" />
-      <directionalLight position={[5, 8, 6]} intensity={2.8} color="#ffffff" />
-      <directionalLight position={[-6, 3, 4]} intensity={1.3} color="#a8c8ff" />
-      <directionalLight position={[0, 3, 9]} intensity={1.6} color="#ffffff" />
-      <pointLight position={[1, 0.4, 3]} intensity={2.2} color="#5babff" distance={12} />
+      <fog attach="fog" args={["#050505", 11, 26]} />
+      <ambientLight intensity={0.45} />
+      <hemisphereLight intensity={0.4} color="#f2f5fb" groundColor="#050505" />
+      <directionalLight position={[5, 7, 5]} intensity={2.2} color="#ffffff" />
+      <directionalLight position={[-5, 2, 3]} intensity={0.9} color="#8eb8ff" />
+      <pointLight position={[0.6, 0.2, 2.4]} intensity={1.6} color="#4da3ff" distance={10} />
       <spotLight
-        position={[4, 7, 5]}
-        angle={0.4}
-        penumbra={0.65}
-        intensity={2.4}
+        position={[3.5, 6, 4]}
+        angle={0.35}
+        penumbra={0.75}
+        intensity={1.8}
         color="#ffffff"
       />
 
-      <group ref={root} position={[0, 0.05, 0]} scale={mobile ? 0.9 : 1.05}>
+      <group ref={root} scale={mobile ? 0.88 * scale : scale}>
         <Structure mobile={mobile} />
-        <Core />
-        <Orbit
-          radius={1.92}
-          tube={0.028}
-          color={SILVER}
-          tilt={[1.05, 0.3, 0.1]}
-          speed={0.085}
+        <CircuitCore mobile={mobile} />
+        <OrbitRing
+          radius={1.78}
+          tube={0.018}
+          color={METAL}
+          tilt={[1.1, 0.25, 0.08]}
+          speed={0.07}
         />
         {!mobile ? (
-          <Orbit
-            radius={2.2}
-            tube={0.012}
+          <OrbitRing
+            radius={2.05}
+            tube={0.008}
             color={ACCENT}
-            tilt={[1.75, -0.3, 0.42]}
-            speed={0.13}
+            tilt={[1.75, -0.25, 0.35]}
+            speed={0.11}
             reverse
           />
         ) : null}
         {!reduced ? (
-          <Sparkles
-            count={mobile ? 18 : 40}
-            scale={[5.2, 3.5, 5.2]}
-            size={1.5}
-            speed={0.16}
-            opacity={0.4}
-            color="#dce9ff"
-          />
+          <>
+            <DataParticles count={mobile ? 60 : 140} />
+            <Sparkles
+              count={mobile ? 12 : 28}
+              scale={[4.5, 3.2, 4.5]}
+              size={1.2}
+              speed={0.12}
+              opacity={0.3}
+              color="#cfe2ff"
+            />
+          </>
+        ) : null}
+
+        {/* Expanded network nodes for vision scroll phase */}
+        {networkPhase > 0.15 ? (
+          <group scale={1 + networkPhase * 0.5}>
+            {hexRingPoints(2.6).map((p, i) => (
+              <mesh
+                key={`net-${i}`}
+                position={[p.x, p.y, p.z * (1 + networkPhase)]}
+              >
+                <sphereGeometry args={[0.04, 12, 12]} />
+                <meshStandardMaterial
+                  color={ACCENT}
+                  emissive={ACCENT}
+                  emissiveIntensity={0.4 + networkPhase * 0.4}
+                  metalness={0.7}
+                  roughness={0.25}
+                />
+              </mesh>
+            ))}
+          </group>
         ) : null}
       </group>
 
-      <CameraRig mobile={mobile} scrollInfluence={scrollInfluence} />
+      <CameraRig
+        mobile={mobile}
+        scrollInfluence={scrollInfluence}
+        networkPhase={networkPhase}
+      />
       {!reduced ? <Effects mobile={mobile} /> : null}
     </>
   );

@@ -24,7 +24,7 @@ export function ContactForm() {
     reset,
   } = useForm<ContactInput>({
     defaultValues: {
-      category: "General",
+      category: "Project inquiry",
       name: "",
       email: "",
       subject: "",
