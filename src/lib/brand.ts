@@ -15,7 +15,6 @@ export const brand = {
 export const navLinks = [
   { href: "/about", label: "About" },
   { href: "/ecosystem", label: "Ecosystem" },
-  { href: "/projects", label: "Projects" },
   { href: "/build", label: "Build With Us" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
@@ -56,7 +55,7 @@ export const ecosystemPillars = [
     summary:
       "Software products, platforms, and infrastructure built and operated by OMNQOR.",
     detail:
-      "Systems is the product arm of the company—tools, platforms, and SaaS that OMNQOR engineers and ships. Public releases will appear in Projects as they are ready.",
+      "Systems is the product arm of the company—tools, platforms, and SaaS that OMNQOR engineers and ships.",
   },
 ] as const;
 

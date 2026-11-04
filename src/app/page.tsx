@@ -3,15 +3,11 @@ import Link from "next/link";
 import { HeroStage } from "@/components/brand/hero-stage";
 import { BrandMarquee } from "@/components/brand/marquee";
 import { Section } from "@/components/shared/section";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { brand, ecosystemPillars } from "@/lib/brand";
-import { listPublicProjects } from "@/lib/store/local-store";
 import { cn } from "@/lib/utils";
 
 export default async function HomePage() {
-  const projects = await listPublicProjects();
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -130,41 +126,6 @@ export default async function HomePage() {
           ))}
         </div>
       </Section>
-
-      {projects.length > 0 ? (
-        <Section>
-          <div className="mb-6 flex items-end justify-between gap-4 sm:mb-10">
-            <h2 className="font-display text-xl font-semibold tracking-tight sm:text-3xl">
-              Projects
-            </h2>
-            <Link
-              href="/projects"
-              className="text-sm text-omnqor-accent hover:text-omnqor-accent-bright"
-            >
-              View all
-            </Link>
-          </div>
-          <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
-            {projects.slice(0, 2).map((project) => (
-              <Link
-                key={project.id}
-                href={`/projects/${project.slug}`}
-                className="group border border-white/[0.08] bg-black/40 p-5 transition-colors hover:border-white/20 sm:p-8"
-              >
-                <Badge tone={project.isConcept ? "warning" : "accent"}>
-                  {project.isConcept ? "Concept" : project.status}
-                </Badge>
-                <h3 className="font-display mt-3 text-lg font-semibold tracking-tight sm:mt-4 sm:text-2xl">
-                  {project.title}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm font-light text-omnqor-muted sm:mt-3">
-                  {project.summary}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </Section>
-      ) : null}
 
       <Section>
         <div className="relative overflow-hidden border border-white/[0.08] bg-black px-5 py-10 text-center sm:px-12 sm:py-20">
