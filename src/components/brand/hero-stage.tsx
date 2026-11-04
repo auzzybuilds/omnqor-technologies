@@ -3,26 +3,6 @@
 import { useEffect, useRef } from "react";
 import { OmnqorMark } from "@/components/brand/logo";
 
-const NODES = [
-  { id: "network", label: "Network", angle: -135 },
-  { id: "labs", label: "Labs", angle: -45 },
-  { id: "systems", label: "Systems", angle: 45 },
-  { id: "ventures", label: "Ventures", angle: 135 },
-] as const;
-
-/** Orbit radius in % of the square frame (center = 50). */
-const ORBIT = 38;
-/** Pull labels inward from the orbit so chips never kiss the clip edge. */
-const LABEL_ORBIT = 29;
-
-function polar(angleDeg: number, radius: number) {
-  const rad = (angleDeg * Math.PI) / 180;
-  return {
-    x: 50 + radius * Math.cos(rad),
-    y: 50 + radius * Math.sin(rad),
-  };
-}
-
 export function HeroStage() {
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -47,17 +27,17 @@ export function HeroStage() {
   return (
     <div
       ref={stageRef}
-      className="omnqor-hero-stage relative grid h-full min-h-0 w-full place-items-center overflow-hidden px-1 sm:min-h-[400px] sm:px-0 lg:min-h-[600px]"
+      className="omnqor-hero-stage relative grid h-full min-h-0 w-full place-items-center overflow-hidden sm:min-h-[400px] lg:min-h-[600px]"
       style={
         {
-          "--hx": "55%",
-          "--hy": "45%",
+          "--hx": "52%",
+          "--hy": "46%",
         } as React.CSSProperties
       }
       aria-hidden="true"
     >
       <div className="omnqor-hero-stage-glow pointer-events-none absolute inset-0" />
-      <div className="omnqor-circuit-mesh pointer-events-none absolute inset-0 opacity-60" />
+      <div className="omnqor-circuit-mesh pointer-events-none absolute inset-0 opacity-50" />
 
       <div className="relative aspect-square h-full max-h-full w-auto max-w-full">
         <svg
@@ -66,138 +46,117 @@ export function HeroStage() {
           fill="none"
         >
           <defs>
-            <linearGradient id="hexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgba(0,122,255,0.7)" />
-              <stop offset="50%" stopColor="rgba(232,234,237,0.28)" />
-              <stop offset="100%" stopColor="rgba(0,122,255,0.45)" />
+            <linearGradient id="hexEdge" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stopColor="rgba(0,122,255,0.75)" />
+              <stop offset="40%" stopColor="rgba(232,234,237,0.45)" />
+              <stop offset="100%" stopColor="rgba(0,122,255,0.35)" />
             </linearGradient>
-            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="rgba(0,122,255,0.45)" />
-              <stop offset="50%" stopColor="rgba(0,122,255,0.1)" />
+            <radialGradient id="bloom" cx="50%" cy="48%" r="48%">
+              <stop offset="0%" stopColor="rgba(0,122,255,0.5)" />
+              <stop offset="42%" stopColor="rgba(0,122,255,0.12)" />
               <stop offset="100%" stopColor="transparent" />
             </radialGradient>
-            <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="1.4" result="blur" />
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="1.6" result="b" />
               <feMerge>
-                <feMergeNode in="blur" />
+                <feMergeNode in="b" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
           </defs>
 
-          <circle cx="100" cy="100" r="86" fill="url(#coreGlow)" />
+          <circle cx="100" cy="100" r="90" fill="url(#bloom)" />
 
-          {/* Nested hexes — brand geometry */}
+          {/* Slow outer sweep */}
+          <g
+            className="omnqor-ring-spin"
+            style={{ transformOrigin: "100px 100px" }}
+          >
+            <circle
+              cx="100"
+              cy="100"
+              r="88"
+              stroke="rgba(0,122,255,0.2)"
+              strokeWidth="0.4"
+              strokeDasharray="4 10 2 14"
+            />
+            <circle cx="100" cy="12" r="1.4" fill="#007AFF" filter="url(#glow)" />
+            <circle cx="178" cy="145" r="1.1" fill="rgba(232,234,237,0.8)" />
+            <circle cx="22" cy="145" r="1.1" fill="rgba(232,234,237,0.65)" />
+          </g>
+
+          {/* Nested hex shells */}
           <path
-            d="M100 12 L178 56 V144 L100 188 L22 144 V56 Z"
-            stroke="url(#hexStroke)"
-            strokeWidth="1"
-            filter="url(#softGlow)"
+            d="M100 14 L176 57 V143 L100 186 L24 143 V57 Z"
+            stroke="url(#hexEdge)"
+            strokeWidth="1.05"
+            filter="url(#glow)"
             className="omnqor-ring-breathe"
             style={{ transformOrigin: "100px 100px" }}
           />
           <path
-            d="M100 30 L163 66 V134 L100 170 L37 134 V66 Z"
-            stroke="rgba(232,234,237,0.18)"
-            strokeWidth="0.7"
+            d="M100 28 L164 65 V135 L100 172 L36 135 V65 Z"
+            stroke="rgba(232,234,237,0.16)"
+            strokeWidth="0.65"
           />
           <path
-            d="M100 48 L148 76 V124 L100 152 L52 124 V76 Z"
-            stroke="rgba(0,122,255,0.22)"
+            d="M100 44 L150 73 V127 L100 156 L50 127 V73 Z"
+            stroke="rgba(0,122,255,0.28)"
             strokeWidth="0.55"
           />
 
+          {/* Inner dashed ring */}
           <circle
             cx="100"
             cy="100"
-            r="44"
-            stroke="rgba(0,122,255,0.45)"
-            strokeWidth="0.55"
-            strokeDasharray="2.2 2.8"
-            className="omnqor-ring-spin"
-            style={{ transformOrigin: "100px 100px" }}
-          />
-          <circle
-            cx="100"
-            cy="100"
-            r={ORBIT * 2}
-            stroke="rgba(255,255,255,0.1)"
+            r="40"
+            stroke="rgba(0,122,255,0.4)"
             strokeWidth="0.5"
+            strokeDasharray="1.8 2.6"
+            className="omnqor-ring-spin"
+            style={{ transformOrigin: "100px 100px", animationDuration: "48s" }}
           />
 
-          {NODES.map((node) => {
-            const tip = polar(node.angle, ORBIT);
-            const mid = polar(node.angle, ORBIT * 0.55);
-            return (
-              <g key={node.id}>
-                <line
-                  x1={mid.x * 2}
-                  y1={mid.y * 2}
-                  x2={tip.x * 2}
-                  y2={tip.y * 2}
-                  stroke="rgba(0,122,255,0.55)"
-                  strokeWidth="0.8"
-                  className="omnqor-link-draw"
-                />
-                <circle
-                  cx={tip.x * 2}
-                  cy={tip.y * 2}
-                  r="2.4"
-                  fill="#007AFF"
-                  filter="url(#softGlow)"
-                  className="omnqor-hex-pulse"
-                />
-                <circle
-                  cx={tip.x * 2}
-                  cy={tip.y * 2}
-                  r="5"
-                  fill="none"
-                  stroke="rgba(0,122,255,0.25)"
-                  strokeWidth="0.5"
-                />
-              </g>
-            );
-          })}
+          {/* Vertex accents on outer hex */}
+          {[
+            [100, 14],
+            [176, 57],
+            [176, 143],
+            [100, 186],
+            [24, 143],
+            [24, 57],
+          ].map(([x, y], i) => (
+            <circle
+              key={`v-${i}`}
+              cx={x}
+              cy={y}
+              r={i % 2 === 0 ? 1.6 : 1.2}
+              fill={i % 2 === 0 ? "#007AFF" : "rgba(232,234,237,0.7)"}
+              className="omnqor-hex-pulse"
+              style={{ animationDelay: `${i * 0.35}s` }}
+            />
+          ))}
+
+          {/* Fine circuit ticks */}
+          <g stroke="rgba(0,122,255,0.35)" strokeWidth="0.45">
+            <path d="M100 44 V34" />
+            <path d="M150 73 L158 68" />
+            <path d="M150 127 L158 132" />
+            <path d="M100 156 V166" />
+            <path d="M50 127 L42 132" />
+            <path d="M50 73 L42 68" />
+          </g>
         </svg>
 
         <div className="absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
-          <div className="relative flex h-[40%] w-[40%] min-h-[5.25rem] min-w-[5.25rem] items-center justify-center sm:min-h-[7.5rem] sm:min-w-[7.5rem] lg:min-h-[9rem] lg:min-w-[9rem]">
-            <div className="absolute inset-[-22%] rounded-full bg-[radial-gradient(circle,rgba(0,122,255,0.42),transparent_68%)] blur-xl" />
+          <div className="relative flex h-[46%] w-[46%] min-h-[6rem] min-w-[6rem] items-center justify-center sm:min-h-[8.5rem] sm:min-w-[8.5rem] lg:min-h-[10.5rem] lg:min-w-[10.5rem]">
+            <div className="absolute inset-[-28%] rounded-full bg-[radial-gradient(circle,rgba(0,122,255,0.45),transparent_68%)] blur-2xl" />
             <OmnqorMark
-              size={200}
-              className="relative h-full w-full drop-shadow-[0_0_40px_rgba(0,122,255,0.5)]"
+              size={220}
+              className="relative h-full w-full drop-shadow-[0_0_48px_rgba(0,122,255,0.55)]"
             />
           </div>
-          <p className="font-display mt-1 text-[0.55rem] font-semibold tracking-[0.36em] text-omnqor-silver sm:mt-2 sm:text-[0.7rem] sm:tracking-[0.42em]">
-            OMNQOR
-          </p>
         </div>
-
-        {NODES.map((node, index) => {
-          const point = polar(node.angle, LABEL_ORBIT);
-          return (
-            <div
-              key={node.id}
-              className="omnqor-node absolute z-20"
-              style={{
-                left: `${point.x}%`,
-                top: `${point.y}%`,
-                animationDelay: `${index * 0.28}s`,
-              }}
-            >
-              <div className="relative -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm border border-white/15 bg-black/90 px-1.5 py-1 shadow-[0_10px_28px_rgba(0,0,0,0.55)] backdrop-blur-md sm:px-2.5 sm:py-1.5">
-                <div className="flex items-center gap-1 sm:gap-2">
-                  <span className="font-mono text-[0.48rem] text-omnqor-accent sm:text-[0.55rem]">
-                    0{index + 1}
-                  </span>
-                  <span className="font-display text-[0.52rem] font-semibold tracking-[0.12em] text-omnqor-silver sm:text-[0.68rem] sm:tracking-[0.16em]">
-                    {node.label.toUpperCase()}
-                  </span>
-                </div>
-              </div>
-            </div>
-          );
-        })}
       </div>
     </div>
   );
