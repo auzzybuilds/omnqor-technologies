@@ -27,6 +27,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Cloudflare quick tunnels change hostnames; allow them so client JS hydrates in dev.
+  allowedDevOrigins: [
+    "*.trycloudflare.com",
+    "**.trycloudflare.com",
+  ],
   turbopack: {
     rules: {
       "*.css": {
