@@ -4,8 +4,10 @@ import { brand, navLinks } from "@/lib/brand";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-white/[0.06] bg-black">
-      <div className="omnqor-shell grid gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[1.5fr_1fr_1fr]">
+    <footer className="relative mt-auto overflow-hidden border-t border-white/[0.06] bg-black">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-omnqor-accent/40 to-transparent" />
+      <div className="pointer-events-none absolute -left-20 bottom-0 h-48 w-48 rounded-full bg-omnqor-accent/10 blur-3xl" />
+      <div className="omnqor-shell relative grid gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div className="space-y-3 sm:space-y-5">
           <OmnqorWordmark />
           <p className="max-w-sm text-sm leading-relaxed text-omnqor-muted">

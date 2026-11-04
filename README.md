@@ -8,6 +8,8 @@ Corporate website and digital ecosystem foundation for **OMNQOR Technologies**.
 
 - Next.js (App Router) + TypeScript + React
 - Tailwind CSS
+- Three.js + React Three Fiber + Drei (immersive WebGL hero)
+- GSAP ScrollTrigger (cinematic section reveals)
 - Zod + React Hook Form
 - File-backed local store for zero-config development
 - PostgreSQL schema + RLS migrations for Supabase
@@ -49,14 +51,15 @@ Open [http://localhost:3456](http://localhost:3456).
 
 ## Pages
 
-- `/` Home
+- `/` Home — full-bleed interactive 3D HexCore hero
 - `/about` Company philosophy
 - `/ecosystem` Network · Labs · Ventures · Systems
-- `/projects` Public project showcase (honest empty/concept states)
 - `/build` Developer / collaborator application form
 - `/contact` Business inquiry form
 - `/careers` Culture + open roles (empty state when none)
 - `/admin` Protected administrative dashboard
+
+The homepage WebGL scene lazy-loads on capable devices, respects `prefers-reduced-motion`, and falls back to a CSS/SVG Core Aperture when WebGL is unavailable.
 
 ## Environment variables
 

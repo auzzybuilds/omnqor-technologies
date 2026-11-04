@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/contact-form";
-import { PageHero, Section, SectionHeading } from "@/components/shared/section";
+import {
+  CinematicPageHero,
+  CinematicPanel,
+} from "@/components/shared/cinematic-shell";
+import { Section, SectionHeading } from "@/components/shared/section";
 import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -13,7 +17,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero
+      <CinematicPageHero
         eyebrow="Contact"
         title="Talk with OMNQOR"
         description="Partnerships, product questions, press, and general inquiries—send a clear message and we will get back to you."
@@ -34,7 +38,9 @@ export default function ContactPage() {
               {brand.supportEmail}
             </a>
           </div>
-          <ContactForm />
+          <CinematicPanel className="p-5 sm:p-8">
+            <ContactForm />
+          </CinematicPanel>
         </div>
       </Section>
     </>

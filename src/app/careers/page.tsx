@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, Section, SectionHeading } from "@/components/shared/section";
+import { CinematicPageHero } from "@/components/shared/cinematic-shell";
+import { Section, SectionHeading } from "@/components/shared/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +21,7 @@ export default function CareersPage() {
 
   return (
     <>
-      <PageHero
+      <CinematicPageHero
         eyebrow="Careers"
         title="Build with high standards"
         description="OMNQOR hires for craft, clarity, and collaborative ambition. When roles open, they will be listed here."

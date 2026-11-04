@@ -17,7 +17,8 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.resend.com",
+      "connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://api.resend.com",
+      "worker-src 'self' blob:",
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -29,6 +30,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Cloudflare quick tunnels change hostnames; allow them so client JS hydrates in dev.
   allowedDevOrigins: [
+    "127.0.0.1",
+    "localhost",
     "*.trycloudflare.com",
     "**.trycloudflare.com",
   ],

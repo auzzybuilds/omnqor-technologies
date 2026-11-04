@@ -2,25 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { OmnqorWordmark } from "@/components/brand/logo";
 import { navLinks } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
+const emptySubscribe = () => () => {};
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const menuId = useId();
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
+    const handle = window.setTimeout(() => setOpen(false), 0);
+    return () => window.clearTimeout(handle);
   }, [pathname]);
 
   useEffect(() => {
@@ -86,17 +89,17 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-[100] border-b border-white/[0.06] bg-black/90 backdrop-blur-xl">
+      <header className="omnqor-nav-glass sticky top-0 z-[100] border-b border-white/[0.06] backdrop-blur-xl">
         <div className="omnqor-shell relative flex h-14 items-center justify-between gap-4 sm:h-20">
           <OmnqorWordmark />
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                data-active={pathname === link.href}
-                className="omnqor-link rounded-sm text-[0.8rem] font-medium tracking-[0.04em] focus-ring"
+                data-active={pathname === link.href || pathname.startsWith(`${link.href}/`)}
+                className="omnqor-link rounded-sm text-[0.78rem] font-medium tracking-[0.06em] focus-ring"
               >
                 {link.label}
               </Link>

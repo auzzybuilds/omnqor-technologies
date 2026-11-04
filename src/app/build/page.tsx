@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { ApplicationForm } from "@/components/forms/application-form";
-import { PageHero, Section, SectionHeading } from "@/components/shared/section";
+import {
+  CinematicPageHero,
+  CinematicPanel,
+} from "@/components/shared/cinematic-shell";
+import { Section, SectionHeading } from "@/components/shared/section";
 import { roles } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -13,7 +17,7 @@ export const metadata: Metadata = {
 export default function BuildPage() {
   return (
     <>
-      <PageHero
+      <CinematicPageHero
         eyebrow="Build With Us"
         title="Bring your craft to the core"
         description="OMNQOR is looking for people who want to engineer products, collaborate across disciplines, and help grow an innovation ecosystem with high standards."
@@ -29,7 +33,7 @@ export default function BuildPage() {
           {roles.map((role) => (
             <li
               key={role}
-              className="border border-white/[0.08] bg-omnqor-panel/20 px-4 py-3 text-sm text-omnqor-muted"
+              className="border border-white/[0.08] bg-omnqor-panel/20 px-4 py-3 text-sm text-omnqor-muted transition-colors hover:border-omnqor-accent/40 hover:text-omnqor-silver"
             >
               {role}
             </li>
@@ -46,7 +50,9 @@ export default function BuildPage() {
               description="Share your background, skills, and why you want to build with OMNQOR. We review every thoughtful application."
             />
           </div>
-          <ApplicationForm />
+          <CinematicPanel className="p-5 sm:p-8">
+            <ApplicationForm />
+          </CinematicPanel>
         </div>
       </Section>
     </>
