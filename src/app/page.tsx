@@ -2,7 +2,6 @@ export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { HeroStage } from "@/components/brand/hero-stage";
 import { BrandMarquee } from "@/components/brand/marquee";
-import { Section } from "@/components/shared/section";
 import { buttonVariants } from "@/components/ui/button";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -92,35 +91,6 @@ export default async function HomePage() {
       </section>
 
       <BrandMarquee />
-
-      <Section>
-        <div className="relative overflow-hidden border border-white/[0.08] bg-black px-5 py-10 text-center sm:px-12 sm:py-20">
-          <div className="omnqor-hero-atmosphere absolute inset-0 opacity-90" />
-          <div className="omnqor-grid-bg absolute inset-0 opacity-40" />
-          <div className="relative mx-auto max-w-xl space-y-5 sm:space-y-7">
-            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-4xl">
-              Build with us.
-            </h2>
-            <div className="flex flex-row justify-center gap-2.5 sm:gap-3">
-              <Link
-                href="/build"
-                className={cn(buttonVariants({ size: "lg" }), "flex-1 sm:flex-none")}
-              >
-                Apply
-              </Link>
-              <Link
-                href="/contact"
-                className={cn(
-                  buttonVariants({ variant: "secondary", size: "lg" }),
-                  "flex-1 sm:flex-none",
-                )}
-              >
-                Contact
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Section>
     </>
   );
 }
