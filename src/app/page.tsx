@@ -38,31 +38,34 @@ export default async function HomePage() {
 
       {/* HERO */}
       <section className="relative min-h-[100svh] overflow-hidden border-b border-white/[0.06]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(0,122,255,0.16),transparent_52%),linear-gradient(180deg,#050505_0%,#050505_100%)]" />
+        <div className="absolute inset-0">
+          <HeroCanvas immersive />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,5,0.88)_0%,rgba(5,5,5,0.55)_38%,rgba(5,5,5,0.15)_62%,rgba(5,5,5,0.35)_100%),linear-gradient(180deg,rgba(5,5,5,0.45)_0%,transparent_30%,rgba(5,5,5,0.75)_100%)]" />
 
-        <div className="omnqor-shell relative z-10 grid min-h-[100svh] items-center gap-8 pb-14 pt-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-6 lg:pb-0 lg:pt-0">
-          <div className="relative z-10 max-w-xl lg:py-20">
-            <div className="animate-omnqor-fade-up mb-6 flex items-center gap-3">
+        <div className="omnqor-shell relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-28 sm:pb-20 lg:justify-center lg:pb-24 lg:pt-24">
+          <div className="max-w-xl">
+            <div className="animate-omnqor-fade-up mb-5 flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand/omnqor-mark.png"
                 alt=""
-                width={48}
-                height={48}
-                className="h-11 w-11 object-contain sm:h-12 sm:w-12"
+                width={44}
+                height={44}
+                className="h-10 w-10 object-contain sm:h-11 sm:w-11"
                 aria-hidden="true"
                 draggable={false}
               />
-              <span className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-omnqor-accent">
+              <span className="font-display text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-omnqor-accent">
                 Software &amp; AI
               </span>
             </div>
 
             <h1 className="animate-omnqor-fade-up animate-delay-1">
-              <span className="font-display block text-[clamp(2.8rem,9vw,6.2rem)] font-semibold leading-[0.9] tracking-[-0.045em] text-white">
+              <span className="font-display block text-[clamp(2.9rem,9vw,6.4rem)] font-semibold leading-[0.9] tracking-[-0.045em] text-white">
                 OMNQOR
               </span>
-              <span className="mt-4 block font-display text-[0.8rem] font-medium tracking-[0.14em] text-omnqor-silver sm:mt-5 sm:text-[clamp(1.05rem,2vw,1.35rem)] sm:tracking-[0.08em]">
+              <span className="mt-4 block font-display text-[0.8rem] font-medium tracking-[0.12em] text-omnqor-silver sm:mt-5 sm:text-[clamp(1.05rem,2vw,1.3rem)]">
                 {brand.tagline}
               </span>
             </h1>
@@ -92,11 +95,6 @@ export default async function HomePage() {
                 </Link>
               </Magnetic>
             </div>
-          </div>
-
-          <div className="relative z-0 mx-auto h-[320px] w-full max-w-[400px] sm:h-[460px] sm:max-w-none lg:h-[min(720px,calc(100svh-5rem))]">
-            <div className="pointer-events-none absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(0,122,255,0.2),transparent_68%)] blur-3xl" />
-            <HeroCanvas immersive />
           </div>
         </div>
       </section>

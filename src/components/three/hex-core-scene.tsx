@@ -283,13 +283,19 @@ function CameraRig({
   networkPhase?: number;
 }) {
   const { camera, pointer } = useThree();
-  const baseZ = mobile ? 5.5 : 4.5;
+  const baseX = mobile ? 0 : 0.95;
+  const baseZ = mobile ? 5.5 : 4.7;
 
   useFrame((_, delta) => {
-    const amp = mobile ? 0.06 : 0.22;
+    const amp = mobile ? 0.06 : 0.2;
     const spread = 1 + networkPhase * 0.35;
     const next = camera.position.clone();
-    next.x = THREE.MathUtils.damp(next.x, pointer.x * amp, 2.6, delta);
+    next.x = THREE.MathUtils.damp(
+      next.x,
+      baseX + pointer.x * amp,
+      2.6,
+      delta,
+    );
     next.y = THREE.MathUtils.damp(
       next.y,
       0.08 + pointer.y * amp * 0.2 - scrollInfluence * 0.15,
@@ -303,7 +309,7 @@ function CameraRig({
       delta,
     );
     camera.position.copy(next);
-    camera.lookAt(0, -scrollInfluence * 0.05, 0);
+    camera.lookAt(mobile ? 0 : 0.7, -scrollInfluence * 0.05, 0);
   });
 
   return null;

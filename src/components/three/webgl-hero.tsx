@@ -42,8 +42,8 @@ export function WebGLHero({
       <Canvas
         dpr={mobile ? [1, 1.25] : [1, 1.85]}
         camera={{
-          position: [0, 0.08, mobile ? 5.5 : 4.5],
-          fov: 40,
+          position: [mobile ? 0 : 0.95, 0.08, mobile ? 5.5 : 4.7],
+          fov: immersive ? 42 : 40,
           near: 0.1,
           far: 48,
         }}
