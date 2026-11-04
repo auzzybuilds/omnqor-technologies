@@ -365,7 +365,11 @@ export function HexCoreScene({
         color="#ffffff"
       />
 
-      <group ref={root} scale={mobile ? 0.88 * scale : scale}>
+      <group
+        ref={root}
+        position={[mobile ? 0 : 0.7, 0, 0]}
+        scale={mobile ? 0.88 * scale : 1.08 * scale}
+      >
         <Structure mobile={mobile} />
         <CircuitCore mobile={mobile} />
         <OrbitRing
