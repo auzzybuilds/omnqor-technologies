@@ -5,8 +5,8 @@ import { brand, navLinks } from "@/lib/brand";
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-white/[0.06] bg-black">
-      <div className="omnqor-shell grid gap-12 py-16 lg:grid-cols-[1.5fr_1fr_1fr]">
-        <div className="space-y-5">
+      <div className="omnqor-shell grid gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="space-y-3 sm:space-y-5">
           <OmnqorWordmark />
           <p className="max-w-sm text-sm leading-relaxed text-omnqor-muted">
             A software company and innovation ecosystem—bringing people,
@@ -15,10 +15,10 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle">
+          <h2 className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle sm:mb-5">
             Company
           </h2>
-          <ul className="space-y-3 text-sm text-omnqor-muted">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-omnqor-muted sm:block sm:space-y-3">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -33,10 +33,10 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle">
+          <h2 className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-omnqor-subtle sm:mb-5">
             Contact
           </h2>
-          <ul className="space-y-3 text-sm text-omnqor-muted">
+          <ul className="space-y-2 text-sm text-omnqor-muted sm:space-y-3">
             <li>
               <Link
                 href="/contact"

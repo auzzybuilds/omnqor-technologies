@@ -22,7 +22,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-black/85 backdrop-blur-xl">
-      <div className="omnqor-shell flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
+      <div className="omnqor-shell flex h-14 items-center justify-between gap-4 sm:h-20">
         <OmnqorWordmark />
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">

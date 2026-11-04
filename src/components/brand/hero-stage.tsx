@@ -34,7 +34,7 @@ export function HeroStage() {
   return (
     <div
       ref={stageRef}
-      className="omnqor-hero-stage relative h-full min-h-[480px] w-full overflow-hidden lg:min-h-[600px]"
+      className="omnqor-hero-stage relative h-full min-h-0 w-full overflow-hidden sm:min-h-[400px] lg:min-h-[600px]"
       style={
         {
           "--hx": "58%",
@@ -70,14 +70,14 @@ export function HeroStage() {
       </svg>
 
       <div className="absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
-        <div className="omnqor-core-halo relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52 lg:h-60 lg:w-60">
+        <div className="omnqor-core-halo relative flex h-28 w-28 items-center justify-center sm:h-44 sm:w-44 lg:h-60 lg:w-60">
           <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(0,122,255,0.42),transparent_68%)] blur-2xl" />
           <OmnqorMark
             size={220}
             className="relative h-[82%] w-[82%] drop-shadow-[0_0_48px_rgba(0,122,255,0.45)]"
           />
         </div>
-        <p className="font-display mt-4 text-[0.7rem] font-semibold tracking-[0.42em] text-omnqor-silver sm:text-xs">
+        <p className="font-display mt-2 text-[0.62rem] font-semibold tracking-[0.42em] text-omnqor-silver sm:mt-4 sm:text-xs">
           OMNQOR
         </p>
       </div>
@@ -92,16 +92,18 @@ export function HeroStage() {
             animationDelay: `${index * 0.35}s`,
           }}
         >
-          <div className="rounded-sm border border-white/15 bg-black/75 px-2.5 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md sm:px-3 sm:py-2">
-            <p className="font-mono text-[0.55rem] text-omnqor-accent">0{index + 1}</p>
-            <p className="font-display text-[0.65rem] font-semibold tracking-[0.16em] text-omnqor-silver sm:text-[0.72rem]">
+          <div className="rounded-sm border border-white/15 bg-black/75 px-2 py-1 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md sm:px-3 sm:py-2">
+            <p className="font-mono text-[0.5rem] text-omnqor-accent sm:text-[0.55rem]">
+              0{index + 1}
+            </p>
+            <p className="font-display text-[0.58rem] font-semibold tracking-[0.14em] text-omnqor-silver sm:text-[0.72rem] sm:tracking-[0.16em]">
               {node.label.toUpperCase()}
             </p>
           </div>
         </div>
       ))}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--omnqor-bg)] to-transparent lg:hidden" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--omnqor-bg)] to-transparent sm:h-16 lg:hidden" />
     </div>
   );
 }

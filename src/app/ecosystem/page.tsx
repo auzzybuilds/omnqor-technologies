@@ -27,7 +27,7 @@ export default function EcosystemPage() {
             <article
               key={pillar.id}
               id={pillar.id}
-              className="scroll-mt-28 grid gap-4 border-t border-white/[0.1] py-12 last:border-b last:border-white/[0.1] lg:grid-cols-[120px_1fr] lg:gap-12 lg:py-16"
+              className="scroll-mt-28 grid gap-2 border-t border-white/[0.1] py-8 last:border-b last:border-white/[0.1] sm:gap-4 sm:py-12 lg:grid-cols-[120px_1fr] lg:gap-12 lg:py-16"
             >
               <p className="font-mono text-xs text-omnqor-accent">0{index + 1}</p>
               <div>
