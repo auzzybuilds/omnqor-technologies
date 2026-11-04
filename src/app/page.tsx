@@ -7,17 +7,19 @@ import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { HeroCanvas } from "@/components/three/hero-canvas";
 import { buttonVariants } from "@/components/ui/button";
 import { brand, ecosystemPillars } from "@/lib/brand";
-import { cn } from "@/lib/utils";
+import { cn, getMetadataBase } from "@/lib/utils";
 
 export default async function HomePage() {
+  const origin = (await getMetadataBase()).origin;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: brand.name,
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3456",
+    url: origin,
     description: brand.description,
     slogan: brand.tagline,
-    logo: "/brand/omnqor-logo.jpg",
+    logo: `${origin}/brand/omnqor-logo.jpg`,
+    image: `${origin}/og.png`,
   };
 
   return (
