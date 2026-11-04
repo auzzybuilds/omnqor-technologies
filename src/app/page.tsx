@@ -85,7 +85,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="animate-omnqor-fade-up animate-delay-1 relative -mx-4 h-[220px] sm:-mx-0 sm:h-[420px] lg:h-[min(680px,calc(100svh-4.5rem))]">
+          <div className="animate-omnqor-fade-up animate-delay-1 relative mx-auto h-[280px] w-full max-w-[280px] sm:mx-0 sm:h-[420px] sm:max-w-none lg:h-[min(680px,calc(100svh-4.5rem))]">
             <HeroStage />
           </div>
         </div>
