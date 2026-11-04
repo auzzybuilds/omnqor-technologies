@@ -85,8 +85,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${display.variable} ${body.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-omnqor-bg text-omnqor-text">
+      {/* suppressHydrationWarning: browser/devtools may inject attrs like __gcrremoteframetoken */}
+      <body
+        className="flex min-h-full flex-col bg-omnqor-bg text-omnqor-text"
+        suppressHydrationWarning
+      >
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-omnqor-accent focus:px-3 focus:py-2 focus:text-white"
