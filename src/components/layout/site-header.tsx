@@ -6,7 +6,6 @@ import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { OmnqorWordmark } from "@/components/brand/logo";
-import { buttonVariants } from "@/components/ui/button";
 import { navLinks } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -79,13 +78,6 @@ export function SiteHeader() {
                   {link.label}
                 </Link>
               ))}
-              <Link
-                href="/build"
-                onClick={() => setOpen(false)}
-                className={cn(buttonVariants({ size: "md" }), "mt-4 w-full")}
-              >
-                Build With Us
-              </Link>
             </nav>
           </div>,
           document.body,
@@ -111,18 +103,9 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="hidden lg:block">
-            <Link
-              href="/build"
-              className={cn(buttonVariants({ variant: "secondary", size: "sm" }))}
-            >
-              Build With Us
-            </Link>
-          </div>
-
           <button
             type="button"
-            className="relative z-[110] inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-white/15 bg-black text-omnqor-text lg:hidden focus-ring"
+            className="relative z-[110] ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-white/15 bg-black text-omnqor-text lg:ml-0 lg:hidden focus-ring"
             aria-expanded={open}
             aria-controls={menuId}
             aria-label={open ? "Close menu" : "Open menu"}

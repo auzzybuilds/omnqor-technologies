@@ -55,13 +55,13 @@ export default async function HomePage() {
                 Enter
               </Link>
               <Link
-                href="/build"
+                href="/contact"
                 className={cn(
                   buttonVariants({ variant: "secondary", size: "md" }),
                   "flex-1 sm:hidden",
                 )}
               >
-                Build With Us
+                Contact
               </Link>
               <Link
                 href="/ecosystem"
@@ -73,13 +73,13 @@ export default async function HomePage() {
                 Enter
               </Link>
               <Link
-                href="/build"
+                href="/contact"
                 className={cn(
                   buttonVariants({ variant: "secondary", size: "lg" }),
                   "hidden sm:inline-flex sm:min-w-[168px]",
                 )}
               >
-                Build With Us
+                Contact
               </Link>
             </div>
           </div>
