@@ -31,19 +31,15 @@ export default async function HomePage() {
       <ScrollProgress />
 
       <section className="relative min-h-[100svh] overflow-hidden border-b border-white/[0.06]">
-        <div className="absolute inset-0">
-          <HeroCanvas immersive />
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_28%,rgba(0,122,255,0.16),transparent_42%),linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(3,3,4,0.28)_42%,rgba(3,3,4,0.78)_100%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--omnqor-bg)] via-[var(--omnqor-bg)]/70 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,rgba(0,122,255,0.14),transparent_55%),linear-gradient(180deg,#000_0%,#030304_100%)]" />
 
-        <div className="omnqor-shell relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-28 sm:pb-20 lg:justify-center lg:pb-24 lg:pt-24">
-          <div className="max-w-3xl">
+        <div className="omnqor-shell relative z-10 grid min-h-[100svh] items-center gap-6 pb-12 pt-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-4 lg:pb-0 lg:pt-0">
+          <div className="relative z-10 max-w-xl lg:py-16">
             <p className="animate-omnqor-fade-up font-display text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-omnqor-accent">
               Software company
             </p>
             <h1 className="animate-omnqor-fade-up animate-delay-1 mt-4">
-              <span className="font-display block text-[clamp(3rem,11vw,7rem)] font-semibold leading-[0.88] tracking-[-0.05em] text-metallic">
+              <span className="font-display block text-[clamp(2.8rem,9vw,6.4rem)] font-semibold leading-[0.88] tracking-[-0.05em] text-metallic">
                 OMNQOR
               </span>
               <span className="mt-4 block font-display text-[0.75rem] font-medium uppercase tracking-[0.22em] text-omnqor-silver sm:mt-5 sm:text-[clamp(1rem,2vw,1.25rem)]">
@@ -74,11 +70,15 @@ export default async function HomePage() {
                 </Link>
               </Magnetic>
             </div>
+            <div className="mt-12 hidden items-center gap-3 text-[0.65rem] uppercase tracking-[0.28em] text-omnqor-subtle lg:flex">
+              <span className="h-px w-10 bg-omnqor-accent/70" />
+              Scroll
+            </div>
           </div>
 
-          <div className="mt-14 hidden items-center gap-3 text-[0.65rem] uppercase tracking-[0.28em] text-omnqor-subtle lg:flex">
-            <span className="h-px w-10 bg-omnqor-accent/70" />
-            Scroll
+          <div className="relative z-0 mx-auto h-[340px] w-full max-w-[420px] sm:h-[480px] sm:max-w-none lg:h-[min(760px,calc(100svh-4.5rem))]">
+            <div className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(0,122,255,0.22),transparent_68%)] blur-2xl" />
+            <HeroCanvas />
           </div>
         </div>
       </section>

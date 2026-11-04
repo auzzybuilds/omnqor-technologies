@@ -2,6 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useEffect, useState } from "react";
+import * as THREE from "three";
 import { HexCoreScene } from "@/components/three/hex-core-scene";
 
 export function WebGLHero({
@@ -37,23 +38,27 @@ export function WebGLHero({
   return (
     <div className="relative h-full w-full">
       <Canvas
-        dpr={mobile ? [1, 1.2] : [1, 1.7]}
+        dpr={mobile ? [1, 1.25] : [1, 2]}
         camera={{
-          position: [0, 0.18, mobile ? 5.4 : 4.55],
-          fov: immersive ? 46 : 42,
+          position: [0, 0.08, mobile ? 5.6 : 4.6],
+          fov: 40,
           near: 0.1,
           far: 48,
         }}
         gl={{
-          antialias: !mobile,
+          antialias: true,
           alpha: true,
           powerPreference: mobile ? "low-power" : "high-performance",
           stencil: false,
           depth: true,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.28,
         }}
         style={{ touchAction: "none" }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x030304, immersive ? 1 : 0);
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.28;
         }}
       >
         <Suspense fallback={null}>
