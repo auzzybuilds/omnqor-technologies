@@ -359,6 +359,54 @@ body {
   animation: omnqor-caret 1s steps(1) infinite;
 }
 
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes omnqor-aperture-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes omnqor-filament {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes omnqor-mark-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+.omnqor-aperture-pulse {
+  animation: omnqor-aperture-pulse 5.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.omnqor-filament path {
+  animation: omnqor-filament 4.8s linear infinite;
+}
+
+.omnqor-mark-breathe {
+  animation: omnqor-mark-breathe 4.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -374,7 +422,10 @@ body {
   .omnqor-ring-breathe,
   .omnqor-link-draw,
   .omnqor-log-line,
-  .omnqor-caret {
+  .omnqor-caret,
+  .omnqor-aperture-pulse,
+  .omnqor-filament path,
+  .omnqor-mark-breathe {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
