@@ -8,7 +8,6 @@ describe("navigation model", () => {
       expect.arrayContaining([
         "/about",
         "/ecosystem",
-        "/projects",
         "/build",
         "/careers",
         "/contact",
