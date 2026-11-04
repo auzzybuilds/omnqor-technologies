@@ -282,8 +282,7 @@ export function HexCoreScene({
 
   return (
     <>
-      <color attach="background" args={["#030304"]} />
-      <fog attach="fog" args={["#030304", 12, 28]} />
+      <fog attach="fog" args={["#030304", 14, 30]} />
 
       {/* Bright direct lighting so chrome reads without HDR env maps */}
       <ambientLight intensity={0.55} />

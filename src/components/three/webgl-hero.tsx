@@ -56,7 +56,7 @@ export function WebGLHero({
         }}
         style={{ touchAction: "none" }}
         onCreated={({ gl }) => {
-          gl.setClearColor(0x030304, immersive ? 1 : 0);
+          gl.setClearColor(0x000000, 0);
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.28;
         }}
