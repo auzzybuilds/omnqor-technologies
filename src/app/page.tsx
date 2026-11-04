@@ -4,7 +4,7 @@ import { HeroStage } from "@/components/brand/hero-stage";
 import { BrandMarquee } from "@/components/brand/marquee";
 import { Section } from "@/components/shared/section";
 import { buttonVariants } from "@/components/ui/button";
-import { brand, ecosystemPillars } from "@/lib/brand";
+import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 export default async function HomePage() {
@@ -92,40 +92,6 @@ export default async function HomePage() {
       </section>
 
       <BrandMarquee />
-
-      <Section className="!py-10 sm:!py-20 lg:!py-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="font-display text-xl font-semibold tracking-tight text-metallic sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-            A software company building the core of what&apos;s next.
-          </p>
-          <div className="omnqor-rise-line mx-auto mt-4 h-px w-16 bg-omnqor-accent sm:mt-8" />
-          <Link
-            href="/about"
-            className="mt-4 inline-block text-sm text-omnqor-accent hover:text-omnqor-accent-bright sm:mt-8"
-          >
-            About OMNQOR
-          </Link>
-        </div>
-      </Section>
-
-      <Section className="!py-0 border-y border-white/[0.06] bg-black">
-        <div className="grid grid-cols-2 gap-0 lg:grid-cols-4">
-          {ecosystemPillars.map((pillar, index) => (
-            <Link
-              key={pillar.id}
-              href={`/ecosystem#${pillar.id}`}
-              className="group border-t border-white/[0.08] px-3 py-4 transition-colors odd:border-r odd:border-white/[0.08] sm:px-6 sm:py-8 lg:border-t-0 lg:border-l lg:border-r-0 lg:border-white/[0.08] lg:py-10 first:lg:border-l-0 first:lg:pl-0 hover:bg-white/[0.02]"
-            >
-              <p className="font-mono text-[0.62rem] text-omnqor-accent">
-                0{index + 1}
-              </p>
-              <h2 className="font-display mt-1.5 text-base font-semibold tracking-tight sm:mt-4 sm:text-2xl">
-                {pillar.name.replace("OMNQOR ", "")}
-              </h2>
-            </Link>
-          ))}
-        </div>
-      </Section>
 
       <Section>
         <div className="relative overflow-hidden border border-white/[0.08] bg-black px-5 py-10 text-center sm:px-12 sm:py-20">
