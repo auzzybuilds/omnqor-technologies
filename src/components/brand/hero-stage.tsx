@@ -80,9 +80,6 @@ export function HeroStage() {
         <p className="font-display mt-4 text-[0.7rem] font-semibold tracking-[0.42em] text-omnqor-silver sm:text-xs">
           OMNQOR
         </p>
-        <p className="mt-2 font-mono text-[0.58rem] tracking-[0.28em] text-omnqor-accent">
-          CORE ONLINE
-        </p>
       </div>
 
       {NODES.map((node, index) => (
