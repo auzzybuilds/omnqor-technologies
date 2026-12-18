@@ -1,5 +1,7 @@
 # OMNQOR Technologies
 
+[![CI](https://github.com/auzzybuilds/omnqor-technologies/actions/workflows/ci.yml/badge.svg)](https://github.com/auzzybuilds/omnqor-technologies/actions/workflows/ci.yml)
+
 Corporate website for **OMNQOR** — a next-generation software and AI company.
 
 **The Core of What’s Next.**
@@ -36,7 +38,7 @@ Dev server defaults to port **3456**:
 npm run dev
 ```
 
-Open [http://localhost:3456](http://localhost:3456).
+Open <http://localhost:3456>.
 
 ## Scripts
 
@@ -86,3 +88,7 @@ SQL migrations live in `supabase/migrations/`.
 3. Set environment variables
 
 Local development can use the file store under `.data/` without Postgres.
+
+## License
+
+MIT © 2026 Auzzy. See [LICENSE](LICENSE).

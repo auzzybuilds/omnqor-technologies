@@ -12,8 +12,8 @@ export function VisionStage() {
     const node = ref.current;
     if (!node) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPhase(0.35);
-      return;
+      const reducedFrame = requestAnimationFrame(() => setPhase(0.35));
+      return () => cancelAnimationFrame(reducedFrame);
     }
 
     let frame = 0;

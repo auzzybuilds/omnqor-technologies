@@ -19,8 +19,8 @@ export function SystemConsole() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setVisible(STREAM.length);
-      return;
+      const reducedId = window.setTimeout(() => setVisible(STREAM.length), 0);
+      return () => window.clearTimeout(reducedId);
     }
     const id = window.setInterval(() => {
       setVisible((n) => (n >= STREAM.length ? 1 : n + 1));
