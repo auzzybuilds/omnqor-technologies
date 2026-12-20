@@ -1,6 +1,6 @@
 # OMNQOR Technologies
 
-[![CI](https://github.com/auzzybuilds/omnqor-technologies/actions/workflows/ci.yml/badge.svg)](https://github.com/auzzybuilds/omnqor-technologies/actions/workflows/ci.yml)
+[![CI](https://github.com/verkstaddev/omnqor-technologies/actions/workflows/ci.yml/badge.svg)](https://github.com/verkstaddev/omnqor-technologies/actions/workflows/ci.yml)
 
 Corporate website for **OMNQOR** — a next-generation software and AI company.
 
